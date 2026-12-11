@@ -2477,9 +2477,12 @@ footer {
     flex-direction: column;
   }
 
-  .btn-detail,
-  .btn-bookmark {
+  .btn-detail {
     width: 100%;
+  }
+
+  .btn-bookmark-top {
+    width: auto;
   }
 
   .modal-footer {

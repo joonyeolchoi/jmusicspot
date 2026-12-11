@@ -4,8 +4,7 @@ import { useI18n } from '../../context/I18nContext';
 import type { GenreFilter } from '../../types/gig';
 import {
   formatDateAutoSlash,
-  formatDateSlash,
-  MAX_SEARCHABLE_PAST_DAYS,
+  getSearchableDateRange,
 } from '../../utils/date';
 import { ActiveFilterChips } from './ActiveFilterChips';
 import { DatePickerCalendar } from './DatePickerCalendar';
@@ -58,19 +57,19 @@ export function FilterPanel() {
     };
   }, [isCalendarOpen]);
 
-  const todayDisplay = useMemo(() => formatDateSlash(new Date()), []);
+  const { startSlash, endSlash } = useMemo(() => getSearchableDateRange(), []);
 
   const dateLimitNotice = t('dateLimitNoticeTemplate')
-    .replace('{date}', todayDisplay)
-    .replace('{days}', String(MAX_SEARCHABLE_PAST_DAYS));
+    .replace('{start}', startSlash)
+    .replace('{end}', endSlash);
 
   const dateErrorMessage =
     filters.dateError === 'invalid_format'
       ? t('dateInvalidFormat')
       : filters.dateError === 'too_old'
         ? t('dateTooOldErrorTemplate')
-            .replace('{date}', todayDisplay)
-            .replace('{days}', String(MAX_SEARCHABLE_PAST_DAYS))
+            .replace('{start}', startSlash)
+            .replace('{end}', endSlash)
         : null;
 
   const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {

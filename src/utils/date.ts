@@ -126,6 +126,28 @@ export function parseFlexibleDateInput(raw: string): ParsedDateResult {
   };
 }
 
+export function getSearchableDateRange(
+  referenceDate: Date = new Date(),
+  maxPastDays: number = MAX_SEARCHABLE_PAST_DAYS,
+): { startDate: Date; endDate: Date; startSlash: string; endSlash: string } {
+  const endDate = new Date(
+    referenceDate.getFullYear(),
+    referenceDate.getMonth(),
+    referenceDate.getDate(),
+  );
+  const startDate = new Date(
+    referenceDate.getFullYear(),
+    referenceDate.getMonth(),
+    referenceDate.getDate() - maxPastDays,
+  );
+  return {
+    startDate,
+    endDate,
+    startSlash: formatDateSlash(startDate),
+    endSlash: formatDateSlash(endDate),
+  };
+}
+
 export function isDateBeforePastLimit(
   isoDate: string,
   referenceDate: Date = new Date(),
@@ -139,11 +161,13 @@ export function isDateBeforePastLimit(
     Number(match[2]) - 1,
     Number(match[3]),
   );
-  const cutoff = new Date(
-    referenceDate.getFullYear(),
-    referenceDate.getMonth(),
-    referenceDate.getDate() - maxPastDays,
+  const { startDate, endDate } = getSearchableDateRange(
+    referenceDate,
+    maxPastDays,
   );
 
-  return target.getTime() < cutoff.getTime();
+  return (
+    target.getTime() < startDate.getTime() ||
+    target.getTime() > endDate.getTime()
+  );
 }

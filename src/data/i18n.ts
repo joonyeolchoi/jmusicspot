@@ -1,20 +1,10 @@
-/**
- * JMusicSpot Multilingual (i18n) Configuration
- * 11 Languages Support:
- * - ja: 日本語 🇯🇵
- * - ko: 한국어 🇰🇷
- * - en: English 🇺🇸
- * - es: Español 🇪🇸
- * - zh: 简体中文 🇨🇳
- * - zh-TW: 繁體中文 (대만어) 🇹🇼
- * - pt: Português 🇵🇹
- * - ru: Русский 🇷🇺
- * - fr: Français 🇫🇷
- * - de: Deutsch 🇩🇪
- * - it: Italiano 🇮🇹
- */
+import type {
+  LanguageCode,
+  LanguageOption,
+  TranslationDictionary,
+} from '../types/i18n';
 
-const I18N_LANGUAGES = [
+export const I18N_LANGUAGES: readonly LanguageOption[] = [
   { code: 'ja', name: '日本語', flag: '🇯🇵' },
   { code: 'ko', name: '한국어', flag: '🇰🇷' },
   { code: 'en', name: 'English', flag: '🇺🇸' },
@@ -25,10 +15,10 @@ const I18N_LANGUAGES = [
   { code: 'ru', name: 'Русский', flag: '🇷🇺' },
   { code: 'fr', name: 'Français', flag: '🇫🇷' },
   { code: 'de', name: 'Deutsch', flag: '🇩🇪' },
-  { code: 'it', name: 'Italiano', flag: '🇮🇹' }
+  { code: 'it', name: 'Italiano', flag: '🇮🇹' },
 ];
 
-const I18N_DICT = {
+export const I18N_DICT: Record<LanguageCode, TranslationDictionary> = {
   ja: {
     brandSub: '日本のライブハウス＆公演レーダー',
     myList: 'マイリスト',
@@ -37,7 +27,8 @@ const I18N_DICT = {
     heroTitlePrefix: '日本の生きた音楽に出逢う、',
     heroTitleHighlight: 'ライブハウス＆音楽スポット',
     heroTitleSuffix: '検索',
-    heroDesc: '渋谷・下北沢・新宿・高円寺の老舗ライブハウスから京都の歴史的木造ホールまで。今夜行けるライブ公演、注目のアーティストラインナップ、会場アクセスやチケット情報をワンストップで検索できます。',
+    heroDesc:
+      '渋谷・下北沢・新宿・高円寺の老舗ライブハウスから京都の歴史的木造ホールまで。今夜行けるライブ公演、注目のアーティストラインナップ、会場アクセスやチケット情報をワンストップで検索できます。',
     areaLabel: 'エリア (Area)',
     genreLabel: '🎵 音楽ジャンル',
     dateLabel: '📅 日程 (Date)',
@@ -72,7 +63,7 @@ const I18N_DICT = {
     sortDate: '公演日順',
     sortPrice: 'チケット料金順',
     sortDistance: '距離順',
-    getLocationBtn: '현재 나의 위치 제공하기',
+    getLocationBtn: '現在地を提供',
     locationActive: '現在地 提供済',
     locationFallback: '東京中心基準',
     locationLoading: '位置取得中...',
@@ -85,7 +76,8 @@ const I18N_DICT = {
     statusFew: '残りわずか',
     statusSoldout: 'SOLD OUT (完売)',
     noResultsTitle: '条件に一致する公演は見つかりませんでした',
-    noResultsDesc: '選択された日程・エリア・ジャンルの条件を広げていただくか、「条件リセット」をクリックしておすすめ公演または全公演をご確認ください。',
+    noResultsDesc:
+      '選択された日程・エリア・ジャンルの条件を広げていただくか、「条件リセット」をクリックしておすすめ公演または全公演をご確認ください。',
     noResultsBtn: 'おすすめ公演に戻る',
     guideSectionTitle: '日本のライブハウス 入場マナー＆ガイド',
     guideSectionSub: '初めて日本のライブハウスへ行く方も安心の基本知識',
@@ -99,35 +91,37 @@ const I18N_DICT = {
     modalSaveBtn: '★ マイリストに保存',
     modalRemoveBtn: '★ マイリストから削除',
     drawerTitle: '📑 保存した公演リスト',
-    drawerEmpty: '保存された公演はまだありません。<br>気になるライブをブックマークしておきましょう。',
+    drawerEmpty:
+      '保存された公演はまだありません。\n気になるライブをブックマークしておきましょう。',
     drawerDelete: '削除',
     navHome: 'HOME (ホーム)',
     navAbout: 'ABOUT (サイトについて)',
     navContact: 'CONTACT (お問い合わせ)',
     footerText: 'JMusicSpot | 日本全国ライブハウス＆音楽スポット総合検索',
-    footerSub: '各公演の最新情報やチケット購入につきましては各会場公式サイトをご確認ください。',
+    footerSub:
+      '各公演の最新情報やチケット購入につきましては各会場公式サイトをご確認ください。',
     guides: [
       {
         icon: '🥤',
         title: '入場時のドリンク代システム（Drink代）',
-        desc: '日本のほぼ全てのライブハウスでは、チケット代とは別に入場時に「ドリンク代（通常600円）」を支払います。現金（小銭）または交通系ICをあらかじめ準備しておくとスムーズです。'
+        desc: '日本のほぼ全てのライブハウスでは、チケット代とは別に入場時に「ドリンク代（通常600円）」を支払います。現金（小銭）または交通系ICをあらかじめ準備しておくとスムーズです。',
       },
       {
         icon: '🎫',
         title: '整理番号（整理券）による入場順',
-        desc: 'チケットに記載された「整理番号（A1〜、B1〜等）」の若い順に入場します。開場時間（OPEN）の10〜15分前には会場前の集合場所に待機しておきましょう。'
+        desc: 'チケットに記載された「整理番号（A1〜、B1〜等）」の若い順に入場します。開場時間（OPEN）の10〜15分前には会場前の集合場所に待機しておきましょう。',
       },
       {
         icon: '🎒',
         title: 'コインロッカーと身軽な観覧マナー',
-        desc: 'スタンディングフロアでは大きな荷物は他のお客様の邪魔になります。最寄り駅やライブハウス内のコインロッカー（300〜400円）に預け、貴重品だけ持って入場しましょう。'
+        desc: 'スタンディングフロアでは大きな荷物は他のお客様の邪魔になります。最寄り駅やライブハウス内のコインロッカー（300〜400円）に預け、貴重品だけ持って入場しましょう。',
       },
       {
         icon: '👕',
         title: '物販（グッズ販売）とサイン会',
-        desc: 'アーティストのTシャツやCD・グッズは、開演前または終演後の「物販エリア」で購入できます。出演者本人と直接話せる貴重な機会になることもあります。'
-      }
-    ]
+        desc: 'アーティストのTシャツやCD・グッズは、開演前または終演後の「物販エリア」で購入できます。出演者本人と直接話せる貴重な機会になることもあります。',
+      },
+    ],
   },
 
   ko: {
@@ -138,7 +132,8 @@ const I18N_DICT = {
     heroTitlePrefix: '일본의 살아있는 음악을 만나는,',
     heroTitleHighlight: '라이브하우스 & 음악 스팟',
     heroTitleSuffix: '검색',
-    heroDesc: '시부야, 시모키타자와, 신주쿠, 고엔지의 유서 깊은 라이브하우스부터 교토의 역사적인 목조 홀까지. 오늘 밤 펼쳐지는 라이브 공연, 주목할 아티스트 라인업, 공연장 위치 및 티켓 정보를 원스톱으로 검색하세요.',
+    heroDesc:
+      '시부야, 시모키타자와, 신주쿠, 고엔지의 유서 깊은 라이브하우스부터 교토의 역사적인 목조 홀까지. 오늘 밤 펼쳐지는 라이브 공연, 주목할 아티스트 라인업, 공연장 위치 및 티켓 정보를 원스톱으로 검색하세요.',
     areaLabel: '지역 (Area)',
     genreLabel: '🎵 음악 장르',
     dateLabel: '📅 날짜 (Date)',
@@ -186,10 +181,12 @@ const I18N_DICT = {
     statusFew: '잔여석 얼마 남지 않음',
     statusSoldout: 'SOLD OUT (매진)',
     noResultsTitle: '조건에 일치하는 공연을 찾을 수 없습니다',
-    noResultsDesc: '선택하신 일정, 지역, 장르의 조건을 넓혀보시거나「조건 초기화」를 클릭하여 추천 공연을 확인해보세요.',
+    noResultsDesc:
+      '선택하신 일정, 지역, 장르의 조건을 넓혀보시거나「조건 초기화」를 클릭하여 추천 공연을 확인해보세요.',
     noResultsBtn: '추천 공연으로 돌아가기',
     guideSectionTitle: '일본 라이브하우스 입장 매너 & 가이드',
-    guideSectionSub: '일본 라이브하우스가 처음인 분들도 안심할 수 있는 기본 상식',
+    guideSectionSub:
+      '일본 라이브하우스가 처음인 분들도 안심할 수 있는 기본 상식',
     modalTitleAccess: '🚶 오시는 길 & 공연장 안내',
     modalTitleNote: '💡 공연장 유의사항・드링크 요금',
     modalTitleDesc: '📝 공연 상세・감상 포인트',
@@ -200,35 +197,37 @@ const I18N_DICT = {
     modalSaveBtn: '★ 마이리스트에 저장',
     modalRemoveBtn: '★ 마이리스트에서 삭제',
     drawerTitle: '📑 저장된 공연 리스트',
-    drawerEmpty: '저장된 공연이 아직 없습니다.<br>관심 있는 라이브를 북마크해 보세요.',
+    drawerEmpty:
+      '저장된 공연이 아직 없습니다.\n관심 있는 라이브를 북마크해 보세요.',
     drawerDelete: '삭제',
     navHome: 'HOME (홈)',
     navAbout: 'ABOUT (사이트 소개)',
     navContact: 'CONTACT (문의하기)',
     footerText: 'JMusicSpot | 일본 전국 라이브하우스 & 음악 스팟 종합 검색',
-    footerSub: '각 공연의 최신 정보 및 티켓 예매는 각 공연장 공식 웹사이트를 확인해 주세요.',
+    footerSub:
+      '각 공연의 최신 정보 및 티켓 예매는 각 공연장 공식 웹사이트를 확인해 주세요.',
     guides: [
       {
         icon: '🥤',
         title: '입장 시 드링크 요금 시스템 (Drink代)',
-        desc: '일본의 거의 모든 라이브하우스에서는 티켓값과 별도로 입장 시「음료 요금(통상 600엔)」을 지불합니다. 잔돈이나 교통카드(Suica/Pasmo)를 미리 준비하시면 편리합니다.'
+        desc: '일본의 거의 모든 라이브하우스에서는 티켓값과 별도로 입장 시「음료 요금(통상 600엔)」을 지불합니다. 잔돈이나 교통카드(Suica/Pasmo)를 미리 준비하시면 편리합니다.',
       },
       {
         icon: '🎫',
         title: '정리 번호(整理番号)에 따른 입장 순서',
-        desc: '티켓에 기재된 번호(A1~, B1~ 등) 순서대로 입장합니다. 개장 시간(OPEN) 10~15분 전까지 공연장 앞 집결 장소에 대기해 주세요.'
+        desc: '티켓에 기재된 번호(A1~, B1~ 등) 순서대로 입장합니다. 개장 시간(OPEN) 10~15분 전까지 공연장 앞 집결 장소에 대기해 주세요.',
       },
       {
         icon: '🎒',
         title: '코인락커와 가벼운 관람 매너',
-        desc: '스탠딩 홀 내부에서는 큰 가방이 다른 관람객에게 불편을 줄 수 있습니다. 인근 역이나 공연장 코인락커(300~400엔)에 짐을 맡기고 귀중품만 소지하고 입장하세요.'
+        desc: '스탠딩 홀 내부에서는 큰 가방이 다른 관람객에게 불편을 줄 수 있습니다. 인근 역이나 공연장 코인락커(300~400엔)에 짐을 맡기고 귀중품만 소지하고 입장하세요.',
       },
       {
         icon: '👕',
         title: '굿즈 판매(物販)와 아티스트 소통',
-        desc: '아티스트 티셔츠나 CD, 굿즈는 공연 시작 전이나 종료 후 굿즈 부스에서 구매할 수 있습니다. 출연자와 직접 인사를 나눌 수 있는 특별한 기회가 되기도 합니다.'
-      }
-    ]
+        desc: '아티스트 티셔츠나 CD, 굿즈는 공연 시작 전이나 종료 후 굿즈 부스에서 구매할 수 있습니다. 출연자와 직접 인사를 나눌 수 있는 특별한 기회가 되기도 합니다.',
+      },
+    ],
   },
 
   en: {
@@ -236,10 +235,11 @@ const I18N_DICT = {
     myList: 'My List',
     menu: 'Menu',
     heroBadge: '🌸 Premier Live Houses Across Japan',
-    heroTitlePrefix: 'Discover Japan\'s Living Music: ',
+    heroTitlePrefix: "Discover Japan's Living Music: ",
     heroTitleHighlight: 'Live Houses & Gig Venues',
     heroTitleSuffix: ' Search',
-    heroDesc: 'From iconic live houses in Shibuya, Shimokitazawa, Shinjuku, and Koenji to historic wooden halls in Kyoto. Discover tonight\'s gigs, featured artists, venue access, and ticket info all in one place.',
+    heroDesc:
+      "From iconic live houses in Shibuya, Shimokitazawa, Shinjuku, and Koenji to historic wooden halls in Kyoto. Discover tonight's gigs, featured artists, venue access, and ticket info all in one place.",
     areaLabel: 'Area',
     genreLabel: '🎵 Genre',
     dateLabel: '📅 Date',
@@ -287,10 +287,12 @@ const I18N_DICT = {
     statusFew: 'Few Left',
     statusSoldout: 'SOLD OUT',
     noResultsTitle: 'No gigs match your criteria',
-    noResultsDesc: 'Try widening your date, area, or genre selections, or click "Reset Filters" to explore featured recommendations.',
+    noResultsDesc:
+      'Try widening your date, area, or genre selections, or click "Reset Filters" to explore featured recommendations.',
     noResultsBtn: 'Back to Featured Shows',
     guideSectionTitle: 'Japan Live House Etiquette & First-Timer Guide',
-    guideSectionSub: 'Essential tips for an authentic Japanese live music experience',
+    guideSectionSub:
+      'Essential tips for an authentic Japanese live music experience',
     modalTitleAccess: '🚶 Access & Venue Info',
     modalTitleNote: '💡 Venue Notes & Drink Fee',
     modalTitleDesc: '📝 Gig Highlights & Overview',
@@ -301,35 +303,37 @@ const I18N_DICT = {
     modalSaveBtn: '★ Save to My List',
     modalRemoveBtn: '★ Remove from My List',
     drawerTitle: '📑 Saved Gigs',
-    drawerEmpty: 'No saved gigs yet.<br>Bookmark shows you don\'t want to miss!',
+    drawerEmpty:
+      "No saved gigs yet.\nBookmark shows you don't want to miss!",
     drawerDelete: 'Remove',
     navHome: 'HOME',
     navAbout: 'ABOUT',
     navContact: 'CONTACT',
     footerText: 'JMusicSpot | Live House & Music Spot Radar Across Japan',
-    footerSub: 'Please check official venue websites for the most up-to-date ticket and event details.',
+    footerSub:
+      'Please check official venue websites for the most up-to-date ticket and event details.',
     guides: [
       {
         icon: '🥤',
         title: 'Drink Fee System at Entrance',
-        desc: 'Almost every live house in Japan requires a mandatory drink fee (usually ¥600) at the entrance in addition to your ticket. Have cash coins or IC cards (Suica/Pasmo) ready.'
+        desc: 'Almost every live house in Japan requires a mandatory drink fee (usually ¥600) at the entrance in addition to your ticket. Have cash coins or IC cards (Suica/Pasmo) ready.',
       },
       {
         icon: '🎫',
         title: 'Entry by Admission Number (整理番号)',
-        desc: 'Fans enter strictly in order of their ticket admission number (e.g., A1~, B1~). Arrive at the venue line 10-15 minutes prior to the scheduled OPEN time.'
+        desc: 'Fans enter strictly in order of their ticket admission number (e.g., A1~, B1~). Arrive at the venue line 10-15 minutes prior to the scheduled OPEN time.',
       },
       {
         icon: '🎒',
         title: 'Coin Lockers & Light Attire',
-        desc: 'Standing floors get packed quickly. Store large backpacks in station or venue coin lockers (¥300-400) and bring only essential valuables into the hall.'
+        desc: 'Standing floors get packed quickly. Store large backpacks in station or venue coin lockers (¥300-400) and bring only essential valuables into the hall.',
       },
       {
         icon: '👕',
         title: 'Merch Booths & Artist Signings',
-        desc: 'Official band T-shirts, vinyl, and CDs are sold at the merch booth before and after the gig. You may often meet and chat with the performing musicians directly!'
-      }
-    ]
+        desc: 'Official band T-shirts, vinyl, and CDs are sold at the merch booth before and after the gig. You may often meet and chat with the performing musicians directly!',
+      },
+    ],
   },
 
   es: {
@@ -340,12 +344,20 @@ const I18N_DICT = {
     heroTitlePrefix: 'Descubre la música en vivo de Japón: ',
     heroTitleHighlight: 'Live Houses y Espacios Musicales',
     heroTitleSuffix: '',
-    heroDesc: 'Desde los legendarios live houses de Shibuya, Shimokitazawa, Shinjuku y Koenji hasta históricas salas de Kioto. Encuentra conciertos para esta noche, artistas destacados, accesos y entradas en un solo lugar.',
+    heroDesc:
+      'Desde los legendarios live houses de Shibuya, Shimokitazawa, Shinjuku y Koenji hasta históricas salas de Kioto. Encuentra conciertos para esta noche, artistas destacados, accesos y entradas en un solo lugar.',
     areaLabel: 'Zona (Area)',
     genreLabel: '🎵 Género Musical',
+    dateLabel: '📅 Fecha (Date)',
     yearLabel: '📅 Año',
     monthLabel: '🗓️ Mes',
     dayLabel: '🔢 Día',
+    activeFiltersLabel: 'Filtros activos:',
+    clearAll: 'Borrar todo',
+    cardArtist: 'Artistas',
+    cardTicket: 'Entrada',
+    save: 'Guardar',
+    saved: 'Guardado',
     allAreas: 'Todo Japón / Todas las zonas',
     shibuya: 'Shibuya',
     shimokitazawa: 'Shimokitazawa',
@@ -381,10 +393,12 @@ const I18N_DICT = {
     statusFew: 'Últimas entradas',
     statusSoldout: 'SOLD OUT (Agotado)',
     noResultsTitle: 'No se encontraron conciertos',
-    noResultsDesc: 'Prueba a ampliar los filtros de fecha, zona o género, o pulsa "Restablecer" para ver las recomendaciones.',
+    noResultsDesc:
+      'Prueba a ampliar los filtros de fecha, zona o género, o pulsa "Restablecer" para ver las recomendaciones.',
     noResultsBtn: 'Volver a recomendados',
     guideSectionTitle: 'Normas y Guía de los Live Houses en Japón',
-    guideSectionSub: 'Información indispensable para tu primer concierto en Japón',
+    guideSectionSub:
+      'Información indispensable para tu primer concierto en Japón',
     modalTitleAccess: '🚶 Acceso y Ubicación',
     modalTitleNote: '💡 Normas del local y consumición',
     modalTitleDesc: '📝 Detalles del evento',
@@ -395,35 +409,37 @@ const I18N_DICT = {
     modalSaveBtn: '★ Guardar en Mi Lista',
     modalRemoveBtn: '★ Quitar de Mi Lista',
     drawerTitle: '📑 Conciertos Guardados',
-    drawerEmpty: 'Aún no has guardado ningún concierto.<br>¡Añade a favoritos los que quieras ver!',
+    drawerEmpty:
+      'Aún no has guardado ningún concierto.\n¡Añade a favoritos los que quieras ver!',
     drawerDelete: 'Eliminar',
     navHome: 'INICIO',
     navAbout: 'ACERCA DE',
     navContact: 'CONTACTO',
     footerText: 'JMusicSpot | Buscador General de Live Houses en Japón',
-    footerSub: 'Consulta las páginas web oficiales de cada sala para obtener información actualizada sobre entradas y horarios.',
+    footerSub:
+      'Consulta las páginas web oficiales de cada sala para obtener información actualizada sobre entradas y horarios.',
     guides: [
       {
         icon: '🥤',
         title: 'Consumición mínima obligatoria (Drink代)',
-        desc: 'Casi todas las salas de conciertos en Japón cobran una consumición fija (unos 600 ¥) en la entrada aparte del boleto. Conviene llevar efectivo o tarjetas IC como Suica.'
+        desc: 'Casi todas las salas de conciertos en Japón cobran una consumición fija (unos 600 ¥) en la entrada aparte del boleto. Conviene llevar efectivo o tarjetas IC como Suica.',
       },
       {
         icon: '🎫',
         title: 'Entrada por número de orden (整理番号)',
-        desc: 'Se accede estrictamente por el número de orden impreso en la entrada (ej. A1, B1). Llega unos 10-15 minutos antes de la hora de apertura (OPEN).'
+        desc: 'Se accede estrictamente por el número de orden impreso en la entrada (ej. A1, B1). Llega unos 10-15 minutos antes de la hora de apertura (OPEN).',
       },
       {
         icon: '🎒',
         title: 'Taquillas y comodidad',
-        desc: 'En las zonas de pista hay poco espacio. Es recomendable dejar mochilas en las taquillas de la estación o del local (300-400 ¥) y entrar solo con lo esencial.'
+        desc: 'En las zonas de pista hay poco espacio. Es recomendable dejar mochilas en las taquillas de la estación o del local (300-400 ¥) y entrar solo con lo esencial.',
       },
       {
         icon: '👕',
         title: 'Merchandising y firmas',
-        desc: 'Camisetas, discos y productos oficiales se venden en el stand antes o después del show. ¡A menudo puedes charlar directamente con los artistas!'
-      }
-    ]
+        desc: 'Camisetas, discos y productos oficiales se venden en el stand antes o después del show. ¡A menudo puedes charlar directamente con los artistas!',
+      },
+    ],
   },
 
   zh: {
@@ -434,12 +450,20 @@ const I18N_DICT = {
     heroTitlePrefix: '探索日本鲜活的现场音乐：',
     heroTitleHighlight: 'Live House与音乐地标',
     heroTitleSuffix: ' 检索',
-    heroDesc: '从涩谷、下北泽、新宿、高圆寺的历史名所到京都的百年传统木造酒窖。今夜演出、瞩目艺人阵容、交通指南及门票信息，一站式轻松检索。',
+    heroDesc:
+      '从涩谷、下北泽、新宿、高圆寺的历史名所到京都的百年传统木造酒窖。今夜演出、瞩目艺人阵容、交通指南及门票信息，一站式轻松检索。',
     areaLabel: '区域 (Area)',
     genreLabel: '🎵 音乐流派',
+    dateLabel: '📅 日期 (Date)',
     yearLabel: '📅 年份 (Year)',
     monthLabel: '🗓️ 月份 (Month)',
     dayLabel: '🔢 日期 (Day)',
+    activeFiltersLabel: '当前筛选:',
+    clearAll: '全部清除',
+    cardArtist: '出演',
+    cardTicket: '票价',
+    save: '收藏',
+    saved: '已收藏',
     allAreas: '全国・全部区域',
     shibuya: '涩谷 (Shibuya)',
     shimokitazawa: '下北泽 (Shimokitazawa)',
@@ -475,7 +499,8 @@ const I18N_DICT = {
     statusFew: '余票紧张',
     statusSoldout: 'SOLD OUT (已售罄)',
     noResultsTitle: '未找到符合条件的演出',
-    noResultsDesc: '请尝试放宽日期、区域或流派条件，或点击“重置条件”查看推荐演出。',
+    noResultsDesc:
+      '请尝试放宽日期、区域或流派条件，或点击“重置条件”查看推荐演出。',
     noResultsBtn: '返回推荐演出',
     guideSectionTitle: '日本Live House 入场指南与观演礼仪',
     guideSectionSub: '初次前往日本Live House观演的必备基础常识',
@@ -489,7 +514,7 @@ const I18N_DICT = {
     modalSaveBtn: '★ 加入我的收藏',
     modalRemoveBtn: '★ 移出收藏',
     drawerTitle: '📑 收藏演出清单',
-    drawerEmpty: '暂无收藏的演出。<br>点击星号收藏感兴趣的现场吧。',
+    drawerEmpty: '暂无收藏的演出。\n点击星号收藏感兴趣的现场吧。',
     drawerDelete: '删除',
     navHome: '首页 (HOME)',
     navAbout: '关于平台 (ABOUT)',
@@ -500,24 +525,24 @@ const I18N_DICT = {
       {
         icon: '🥤',
         title: '入场强制饮品费（Drink代）',
-        desc: '在日本绝大部分Live House入场时，除门票外需额外支付一杯饮品费（通常为600日元）。建议提前备好现金硬币或Suica/Pasmo交通卡。'
+        desc: '在日本绝大部分Live House入场时，除门票外需额外支付一杯饮品费（通常为600日元）。建议提前备好现金硬币或Suica/Pasmo交通卡。',
       },
       {
         icon: '🎫',
         title: '凭整理番号（整理券）顺位进场',
-        desc: '进场完全遵循门票上的“整理番号（如A1~、B1~）”排序入场。请务必在开场时间（OPEN）前10~15分钟抵达场地门前集合整队。'
+        desc: '进场完全遵循门票上的“整理番号（如A1~、B1~）”排序入场。请务必在开场时间（OPEN）前10~15分钟抵达场地门前集合整队。',
       },
       {
         icon: '🎒',
         title: '投币式储物柜与轻装观演',
-        desc: '站立式内场空间紧凑，携带大件背包会影响他人。请利用附近车站或场内的投币式储物柜（300~400日元），仅带随身贵重物品轻装入场。'
+        desc: '站立式内场空间紧凑，携带大件背包会影响他人。请利用附近车站或场内的投币式储物柜（300~400日元），仅带随身贵重物品轻装入场。',
       },
       {
         icon: '👕',
         title: '周边贩售（物贩）与现场交流',
-        desc: '艺人T恤、CD和官方周边会在开演前或终演后在“物贩区”销售。有时还能直接与登台艺人面对面签名交流！'
-      }
-    ]
+        desc: '艺人T恤、CD和官方周边会在开演前或终演后在“物贩区”销售。有时还能直接与登台艺人面对面签名交流！',
+      },
+    ],
   },
 
   'zh-TW': {
@@ -528,12 +553,20 @@ const I18N_DICT = {
     heroTitlePrefix: '探索日本鮮活的現場音樂：',
     heroTitleHighlight: 'Live House與音樂地標',
     heroTitleSuffix: ' 檢索',
-    heroDesc: '從澀谷、下北澤、新宿、高圓寺的歷史名所到京都的百年傳統木造酒窖。今夜演出、矚目藝人陣容、交通指南及門票資訊，一站式輕鬆檢索。',
+    heroDesc:
+      '從澀谷、下北澤、新宿、高圓寺的歷史名所到京都的百年傳統木造酒窖。今夜演出、矚目藝人陣容、交通指南及門票資訊，一站式輕鬆檢索。',
     areaLabel: '地區 (Area)',
     genreLabel: '🎵 音樂流派',
+    dateLabel: '📅 日期 (Date)',
     yearLabel: '📅 年份 (Year)',
     monthLabel: '🗓️ 月份 (Month)',
     dayLabel: '🔢 日期 (Day)',
+    activeFiltersLabel: '目前篩選:',
+    clearAll: '全部清除',
+    cardArtist: '演出',
+    cardTicket: '票價',
+    save: '收藏',
+    saved: '已收藏',
     allAreas: '全國・全部地區',
     shibuya: '澀谷 (Shibuya)',
     shimokitazawa: '下北澤 (Shimokitazawa)',
@@ -569,7 +602,8 @@ const I18N_DICT = {
     statusFew: '餘票緊張',
     statusSoldout: 'SOLD OUT (已售罄)',
     noResultsTitle: '未找到符合條件的演出',
-    noResultsDesc: '請嘗試放寬日期、地區或流派條件，或點擊「重設條件」查看推薦演出。',
+    noResultsDesc:
+      '請嘗試放寬日期、地區或流派條件，或點擊「重設條件」查看推薦演出。',
     noResultsBtn: '返回推薦演出',
     guideSectionTitle: '日本Live House 入場指南與觀演禮儀',
     guideSectionSub: '初次前往日本Live House觀演的必備基礎常識',
@@ -583,7 +617,7 @@ const I18N_DICT = {
     modalSaveBtn: '★ 加入我的收藏',
     modalRemoveBtn: '★ 移出收藏',
     drawerTitle: '📑 收藏演出清單',
-    drawerEmpty: '暫無收藏的演出。<br>點擊星號收藏感興趣的現場吧。',
+    drawerEmpty: '暫無收藏的演出。\n點擊星號收藏感興趣的現場吧。',
     drawerDelete: '刪除',
     navHome: '首頁 (HOME)',
     navAbout: '關於平台 (ABOUT)',
@@ -594,24 +628,24 @@ const I18N_DICT = {
       {
         icon: '🥤',
         title: '入場強制飲品費（Drink代）',
-        desc: '在日本絕大部分Live House入場時，除門票外需額外支付一杯飲品費（通常為600日圓）。建議提前備妥現金硬幣或Suica/Pasmo交通卡。'
+        desc: '在日本絕大部分Live House入場時，除門票外需額外支付一杯飲品費（通常為600日圓）。建議提前備妥現金硬幣或Suica/Pasmo交通卡。',
       },
       {
         icon: '🎫',
         title: '憑整理番號（整理券）順位進場',
-        desc: '進場完全遵循門票上的「整理番號（如A1~、B1~）」排序入場。請務必在開場時間（OPEN）前10~15分鐘抵達場地門前集合整隊。'
+        desc: '進場完全遵循門票上的「整理番號（如A1~、B1~）」排序入場。請務必在開場時間（OPEN）前10~15分鐘抵達場地門前集合整隊。',
       },
       {
         icon: '🎒',
         title: '投幣式置物櫃與輕裝觀演',
-        desc: '站立式內場空間緊湊，攜帶大件後背包會影響他人。請利用附近車站或場內的投幣式置物櫃（300~400日圓），僅帶隨身貴重物品輕裝入場。'
+        desc: '站立式內場空間緊湊，攜帶大件後背包會影響他人。請利用附近車站或場內的投幣式置物櫃（300~400日圓），僅帶隨身貴重物品輕裝入場。',
       },
       {
         icon: '👕',
         title: '周邊販售（物販）與現場交流',
-        desc: '藝人T恤、CD和官方周邊會在開演前或終演後在「物販區」銷售。有時還能直接與登台藝人面對面簽名交流！'
-      }
-    ]
+        desc: '藝人T恤、CD和官方周邊會在開演前或終演後在「物販區」銷售。有時還能直接與登台藝人面對面簽名交流！',
+      },
+    ],
   },
 
   pt: {
@@ -622,12 +656,20 @@ const I18N_DICT = {
     heroTitlePrefix: 'Descubra a música viva do Japão: ',
     heroTitleHighlight: 'Live Houses e Espaços Musicais',
     heroTitleSuffix: '',
-    heroDesc: 'Dos lendários live houses de Shibuya, Shimokitazawa, Shinjuku e Koenji a salas históricas em Kyoto. Descubra shows para esta noite, artistas em destaque, rotas e ingressos em um só lugar.',
+    heroDesc:
+      'Dos lendários live houses de Shibuya, Shimokitazawa, Shinjuku e Koenji a salas históricas em Kyoto. Descubra shows para esta noite, artistas em destaque, rotas e ingressos em um só lugar.',
     areaLabel: 'Região (Area)',
     genreLabel: '🎵 Gênero Musical',
+    dateLabel: '📅 Data (Date)',
     yearLabel: '📅 Ano',
     monthLabel: '🗓️ Mês',
     dayLabel: '🔢 Dia',
+    activeFiltersLabel: 'Filtros ativos:',
+    clearAll: 'Limpar tudo',
+    cardArtist: 'Artista',
+    cardTicket: 'Ingresso',
+    save: 'Salvar',
+    saved: 'Salvo',
     allAreas: 'Todo o Japão / Todas as regiões',
     shibuya: 'Shibuya',
     shimokitazawa: 'Shimokitazawa',
@@ -663,10 +705,12 @@ const I18N_DICT = {
     statusFew: 'Últimos ingressos',
     statusSoldout: 'SOLD OUT (Esgotado)',
     noResultsTitle: 'Nenhum show encontrado',
-    noResultsDesc: 'Tente ampliar as datas, regiões ou gêneros selecionados, ou clique em "Redefinir" para conferir os shows recomendados.',
+    noResultsDesc:
+      'Tente ampliar as datas, regiões ou gêneros selecionados, ou clique em "Redefinir" para conferir os shows recomendados.',
     noResultsBtn: 'Voltar aos recomendados',
     guideSectionTitle: 'Guia e Etiqueta nos Live Houses do Japão',
-    guideSectionSub: 'Dicas essenciais para quem vai a um show no Japão pela primeira vez',
+    guideSectionSub:
+      'Dicas essenciais para quem vai a um show no Japão pela primeira vez',
     modalTitleAccess: '🚶 Acesso e Localização',
     modalTitleNote: '💡 Avisos do local e taxa de bebida',
     modalTitleDesc: '📝 Detalhes do Show',
@@ -677,35 +721,37 @@ const I18N_DICT = {
     modalSaveBtn: '★ Salvar na Minha Lista',
     modalRemoveBtn: '★ Remover da Lista',
     drawerTitle: '📑 Shows Salvos',
-    drawerEmpty: 'Nenhum show salvo ainda.<br>Marque os shows que você quer assistir!',
+    drawerEmpty:
+      'Nenhum show salvo ainda.\nMarque os shows que você quer assistir!',
     drawerDelete: 'Remover',
     navHome: 'INÍCIO',
     navAbout: 'SOBRE',
     navContact: 'CONTATO',
     footerText: 'JMusicSpot | Radar de Live Houses e Espaços Musicais no Japão',
-    footerSub: 'Consulte os sites oficiais de cada local para obter informações atualizadas sobre ingressos e horários.',
+    footerSub:
+      'Consulte os sites oficiais de cada local para obter informações atualizadas sobre ingressos e horários.',
     guides: [
       {
         icon: '🥤',
         title: 'Taxa obrigatória de bebida na entrada (Drink代)',
-        desc: 'Quase todas as casas de show no Japão cobram uma taxa de bebida (cerca de ¥600) na entrada, separada do ingresso. Tenha moedas ou cartões IC (Suica/Pasmo) em mãos.'
+        desc: 'Quase todas as casas de show no Japão cobram uma taxa de bebida (cerca de ¥600) na entrada, separada do ingresso. Tenha moedas ou cartões IC (Suica/Pasmo) em mãos.',
       },
       {
         icon: '🎫',
         title: 'Entrada por número de admissão (整理番号)',
-        desc: 'Os espectadores entram rigorosamente na ordem do número impresso no ingresso (ex: A1, B1). Chegue de 10 a 15 minutos antes da abertura dos portões (OPEN).'
+        desc: 'Os espectadores entram rigorosamente na ordem do número impresso no ingresso (ex: A1, B1). Chegue de 10 a 15 minutos antes da abertura dos portões (OPEN).',
       },
       {
         icon: '🎒',
         title: 'Armários e conforto',
-        desc: 'A pista de pé fica lotada. Guarde mochilas grandes nos armários da estação ou do próprio local (¥300-400) e entre apenas com itens essenciais.'
+        desc: 'A pista de pé fica lotada. Guarde mochilas grandes nos armários da estação ou do próprio local (¥300-400) e entre apenas com itens essenciais.',
       },
       {
         icon: '👕',
         title: 'Produtos oficiais e autógrafos',
-        desc: 'Camisetas e CDs oficiais são vendidos antes e depois do show. Muitas vezes é possível conversar pessoalmente com os músicos!'
-      }
-    ]
+        desc: 'Camisetas e CDs oficiais são vendidos antes e depois do show. Muitas vezes é possível conversar pessoalmente com os músicos!',
+      },
+    ],
   },
 
   ru: {
@@ -716,12 +762,20 @@ const I18N_DICT = {
     heroTitlePrefix: 'Откройте живую музыку Японии: ',
     heroTitleHighlight: 'Лайв-хаусы и клубы',
     heroTitleSuffix: '',
-    heroDesc: 'От культовых клубов Сибуи, Симокитадзавы, Синдзюку и Коэндзи до старинных деревянных залов Киото. Найдите концерты на сегодня, артистов, схемы проезда и билеты на одном портале.',
+    heroDesc:
+      'От культовых клубов Сибуи, Симокитадзавы, Синдзюку и Коэндзи до старинных деревянных залов Киото. Найдите концерты на сегодня, артистов, схемы проезда и билеты на одном портале.',
     areaLabel: 'Район (Area)',
     genreLabel: '🎵 Жанр музыки',
+    dateLabel: '📅 Дата (Date)',
     yearLabel: '📅 Год',
     monthLabel: '🗓️ Месяц',
     dayLabel: '🔢 День',
+    activeFiltersLabel: 'Выбранные фильтры:',
+    clearAll: 'Сбросить всё',
+    cardArtist: 'Артисты',
+    cardTicket: 'Билеты',
+    save: 'Сохранить',
+    saved: 'Сохранено',
     allAreas: 'Вся Япония / Все районы',
     shibuya: 'Сибуя (Shibuya)',
     shimokitazawa: 'Симокитадзава (Shimokitazawa)',
@@ -757,10 +811,12 @@ const I18N_DICT = {
     statusFew: 'Осталось мало',
     statusSoldout: 'SOLD OUT (Все продано)',
     noResultsTitle: 'По вашему запросу концертов не найдено',
-    noResultsDesc: 'Попробуйте изменить дату, район или жанр, либо нажмите «Сбросить», чтобы увидеть рекомендуемые выступления.',
+    noResultsDesc:
+      'Попробуйте изменить дату, район или жанр, либо нажмите «Сбросить», чтобы увидеть рекомендуемые выступления.',
     noResultsBtn: 'К рекомендациям',
     guideSectionTitle: 'Правила и этикет в японских лайв-хаусах',
-    guideSectionSub: 'Все, что важно знать перед первым походом на концерт в Японии',
+    guideSectionSub:
+      'Все, что важно знать перед первым походом на концерт в Японии',
     modalTitleAccess: '🚶 Как добраться',
     modalTitleNote: '💡 Правила клуба и плата за напиток',
     modalTitleDesc: '📝 О концерте и артистах',
@@ -771,35 +827,37 @@ const I18N_DICT = {
     modalSaveBtn: '★ Добавить в Мой список',
     modalRemoveBtn: '★ Удалить из списка',
     drawerTitle: '📑 Сохраненные концерты',
-    drawerEmpty: 'Вы пока ничего не сохранили.<br>Отмечайте интересные концерты звездочкой!',
+    drawerEmpty:
+      'Вы пока ничего не сохранили.\nОтмечайте интересные концерты звездочкой!',
     drawerDelete: 'Удалить',
     navHome: 'ГЛАВНАЯ',
     navAbout: 'О ПРОЕКТЕ',
     navContact: 'КОНТАКТЫ',
     footerText: 'JMusicSpot | Поиск концертов и лайв-хаусов по всей Японии',
-    footerSub: 'Актуальную информацию о билетах и времени начала уточняйте на сайтах площадок.',
+    footerSub:
+      'Актуальную информацию о билетах и времени начала уточняйте на сайтах площадок.',
     guides: [
       {
         icon: '🥤',
         title: 'Обязательный напиток на входе (Drink fee)',
-        desc: 'Почти во всех японских клубах при входе помимо билета оплачивается напиток (обычно 600 иен). Рекомендуется приготовить мелочь или транспортную карту Suica/Pasmo.'
+        desc: 'Почти во всех японских клубах при входе помимо билета оплачивается напиток (обычно 600 иен). Рекомендуется приготовить мелочь или транспортную карту Suica/Pasmo.',
       },
       {
         icon: '🎫',
         title: 'Вход строго по номерам (整理番号)',
-        desc: 'Посетители входят в зал строго по номеру очереди на билете (A1, B1 и т.д.). Приходите ко входу за 10-15 минут до открытия дверей (OPEN).'
+        desc: 'Посетители входят в зал строго по номеру очереди на билете (A1, B1 и т.д.). Приходите ко входу за 10-15 минут до открытия дверей (OPEN).',
       },
       {
         icon: '🎒',
         title: 'Камеры хранения и свободный зал',
-        desc: 'В стоячем партере мало места. Рюкзаки лучше оставить в камерах хранения на станции или в клубе (300-400 иен), взяв с собой только ценные вещи.'
+        desc: 'В стоячем партере мало места. Рюкзаки лучше оставить в камерах хранения на станции или в клубе (300-400 иен), взяв с собой только ценные вещи.',
       },
       {
         icon: '👕',
         title: 'Мерч и общение с музыкантами',
-        desc: 'Футболки, диски и сувениры продаются на стенде до и после концерта. Часто после выступления можно лично пообщаться с музыкантами!'
-      }
-    ]
+        desc: 'Футболки, диски и сувениры продаются на стенде до и после концерта. Часто после выступления можно лично пообщаться с музыкантами!',
+      },
+    ],
   },
 
   fr: {
@@ -810,12 +868,20 @@ const I18N_DICT = {
     heroTitlePrefix: 'Découvrez la musique live au Japon : ',
     heroTitleHighlight: 'Live Houses & Lieux Musicaux',
     heroTitleSuffix: '',
-    heroDesc: 'Des live houses mythiques de Shibuya, Shimokitazawa, Shinjuku et Koenji aux salles historiques de Kyoto. Trouvez vos concerts pour ce soir, les artistes, les accès et les billets en un clic.',
+    heroDesc:
+      'Des live houses mythiques de Shibuya, Shimokitazawa, Shinjuku et Koenji aux salles historiques de Kyoto. Trouvez vos concerts pour ce soir, les artistes, les accès et les billets en un clic.',
     areaLabel: 'Région (Area)',
     genreLabel: '🎵 Genre Musical',
+    dateLabel: '📅 Date',
     yearLabel: '📅 Année',
     monthLabel: '🗓️ Mois',
     dayLabel: '🔢 Jour',
+    activeFiltersLabel: 'Filtres actifs :',
+    clearAll: 'Tout effacer',
+    cardArtist: 'Artistes',
+    cardTicket: 'Tarif',
+    save: 'Enregistrer',
+    saved: 'Enregistré',
     allAreas: 'Tout le Japon / Toutes régions',
     shibuya: 'Shibuya',
     shimokitazawa: 'Shimokitazawa',
@@ -851,10 +917,12 @@ const I18N_DICT = {
     statusFew: 'Dernières places',
     statusSoldout: 'SOLD OUT (Complet)',
     noResultsTitle: 'Aucun concert trouvé',
-    noResultsDesc: 'Essayez d\'élargir vos dates ou zones de recherche, ou cliquez sur "Réinitialiser" pour voir les concerts recommandés.',
+    noResultsDesc:
+      'Essayez d\'élargir vos dates ou zones de recherche, ou cliquez sur "Réinitialiser" pour voir les concerts recommandés.',
     noResultsBtn: 'Retour aux recommandations',
     guideSectionTitle: 'Guide et Étiquette des Live Houses au Japon',
-    guideSectionSub: 'L\'essentiel pour profiter sereinement de votre premier live house au Japon',
+    guideSectionSub:
+      "L'essentiel pour profiter sereinement de votre premier live house au Japon",
     modalTitleAccess: '🚶 Accès et Infos Salle',
     modalTitleNote: '💡 Règles & Boisson obligatoire',
     modalTitleDesc: '📝 Détails du Concert',
@@ -865,35 +933,38 @@ const I18N_DICT = {
     modalSaveBtn: '★ Ajouter à Ma Liste',
     modalRemoveBtn: '★ Retirer de la liste',
     drawerTitle: '📑 Concerts Enregistrés',
-    drawerEmpty: 'Aucun concert enregistré.<br>Mettez en favoris les concerts qui vous intéressent !',
+    drawerEmpty:
+      'Aucun concert enregistré.\nMettez en favoris les concerts qui vous intéressent !',
     drawerDelete: 'Supprimer',
     navHome: 'ACCUEIL',
     navAbout: 'À PROPOS',
     navContact: 'CONTACT',
-    footerText: 'JMusicSpot | Guide Complet des Live Houses et Espaces Musicaux au Japon',
-    footerSub: 'Veuillez vérifier les sites officiels des salles pour les informations actualisées de billetterie.',
+    footerText:
+      'JMusicSpot | Guide Complet des Live Houses et Espaces Musicaux au Japon',
+    footerSub:
+      'Veuillez vérifier les sites officiels des salles pour les informations actualisées de billetterie.',
     guides: [
       {
         icon: '🥤',
-        title: 'Boisson obligatoire à l\'entrée (Drink代)',
-        desc: 'Presque toutes les salles de concert au Japon imposent un jeton boisson (environ 600 ¥) à l\'entrée en plus du billet. Préparez de la monnaie ou une carte Suica/Pasmo.'
+        title: "Boisson obligatoire à l'entrée (Drink代)",
+        desc: "Presque toutes les salles de concert au Japon imposent un jeton boisson (environ 600 ¥) à l'entrée en plus du billet. Préparez de la monnaie ou une carte Suica/Pasmo.",
       },
       {
         icon: '🎫',
-        title: 'Ordre d\'entrée par numéro (整理番号)',
-        desc: 'L\'entrée dans la salle se fait strictement selon le numéro indiqué sur votre billet (ex. A1, B1). Soyez sur place 10 à 15 minutes avant l\'ouverture des portes (OPEN).'
+        title: "Ordre d'entrée par numéro (整理番号)",
+        desc: "L'entrée dans la salle se fait strictement selon le numéro indiqué sur votre billet (ex. A1, B1). Soyez sur place 10 à 15 minutes avant l'ouverture des portes (OPEN).",
       },
       {
         icon: '🎒',
         title: 'Casiers et tenue légère',
-        desc: 'L\'espace debout est très dense. Déposez vos sacs encombrants dans les casiers à pièces de la gare ou de la salle (300-400 ¥) pour être à l\'aise.'
+        desc: "L'espace debout est très dense. Déposez vos sacs encombrants dans les casiers à pièces de la gare ou de la salle (300-400 ¥) pour être à l'aise.",
       },
       {
         icon: '👕',
         title: 'Merchandising et dédicaces',
-        desc: 'Les t-shirts, vinyles et goodies sont vendus avant ou après le concert. C\'est souvent l\'occasion d\'échanger directement avec les musiciens !'
-      }
-    ]
+        desc: "Les t-shirts, vinyles et goodies sont vendus avant ou après le concert. C'est souvent l'occasion d'échanger directement avec les musiciens !",
+      },
+    ],
   },
 
   de: {
@@ -904,12 +975,20 @@ const I18N_DICT = {
     heroTitlePrefix: 'Erleben Sie Japans Live-Musik: ',
     heroTitleHighlight: 'Live Houses & Musikbühnen',
     heroTitleSuffix: '',
-    heroDesc: 'Von legendären Live Houses in Shibuya, Shimokitazawa, Shinjuku und Koenji bis zu historischen Holzsälen in Kyoto. Entdecken Sie Konzerte für heute Abend, Bands, Anfahrt und Tickets auf einen Blick.',
+    heroDesc:
+      'Von legendären Live Houses in Shibuya, Shimokitazawa, Shinjuku und Koenji bis zu historischen Holzsälen in Kyoto. Entdecken Sie Konzerte für heute Abend, Bands, Anfahrt und Tickets auf einen Blick.',
     areaLabel: 'Region (Area)',
     genreLabel: '🎵 Musikgenre',
+    dateLabel: '📅 Datum (Date)',
     yearLabel: '📅 Jahr',
     monthLabel: '🗓️ Monat',
     dayLabel: '🔢 Tag',
+    activeFiltersLabel: 'Aktive Filter:',
+    clearAll: 'Alle löschen',
+    cardArtist: 'Künstler',
+    cardTicket: 'Ticket',
+    save: 'Merken',
+    saved: 'Gemerkt',
     allAreas: 'Ganz Japan / Alle Regionen',
     shibuya: 'Shibuya',
     shimokitazawa: 'Shimokitazawa',
@@ -945,10 +1024,12 @@ const I18N_DICT = {
     statusFew: 'Wenige Restkarten',
     statusSoldout: 'SOLD OUT (Ausverkauft)',
     noResultsTitle: 'Keine passenden Konzerte gefunden',
-    noResultsDesc: 'Erweitern Sie Ihre Filterkriterien oder klicken Sie auf "Zurücksetzen", um unsere Highlights zu entdecken.',
+    noResultsDesc:
+      'Erweitern Sie Ihre Filterkriterien oder klicken Sie auf "Zurücksetzen", um unsere Highlights zu entdecken.',
     noResultsBtn: 'Zu den Empfehlungen',
     guideSectionTitle: 'Japan Live House Knigge & Einlass-Guide',
-    guideSectionSub: 'Wichtiges Basiswissen für Ihren ersten Live-House-Besuch in Japan',
+    guideSectionSub:
+      'Wichtiges Basiswissen für Ihren ersten Live-House-Besuch in Japan',
     modalTitleAccess: '🚶 Anfahrt & Venue-Info',
     modalTitleNote: '💡 Club-Hinweise & Getränkegebühr',
     modalTitleDesc: '📝 Show-Highlights & Details',
@@ -959,35 +1040,38 @@ const I18N_DICT = {
     modalSaveBtn: '★ Auf die Liste',
     modalRemoveBtn: '★ Von Liste entfernen',
     drawerTitle: '📑 Gespeicherte Konzerte',
-    drawerEmpty: 'Noch keine Konzerte gespeichert.<br>Speichern Sie Events, die Sie nicht verpassen wollen!',
+    drawerEmpty:
+      'Noch keine Konzerte gespeichert.\nSpeichern Sie Events, die Sie nicht verpassen wollen!',
     drawerDelete: 'Löschen',
     navHome: 'STARTSEITE',
     navAbout: 'ÜBER UNS',
     navContact: 'KONTAKT',
-    footerText: 'JMusicSpot | Das Gesamtportal für Live Houses & Musikbühnen in Japan',
-    footerSub: 'Aktuelle Ticketpreise und Einlasszeiten entnehmen Sie bitte den offiziellen Club-Websites.',
+    footerText:
+      'JMusicSpot | Das Gesamtportal für Live Houses & Musikbühnen in Japan',
+    footerSub:
+      'Aktuelle Ticketpreise und Einlasszeiten entnehmen Sie bitte den offiziellen Club-Websites.',
     guides: [
       {
         icon: '🥤',
         title: 'Getränkegebühr am Einlass (Drink代)',
-        desc: 'Fast alle Live Houses in Japan erheben am Einlass eine obligatorische Getränkegebühr (ca. 600 ¥). Halten Sie Kleingeld oder eine IC-Karte (Suica/Pasmo) bereit.'
+        desc: 'Fast alle Live Houses in Japan erheben am Einlass eine obligatorische Getränkegebühr (ca. 600 ¥). Halten Sie Kleingeld oder eine IC-Karte (Suica/Pasmo) bereit.',
       },
       {
         icon: '🎫',
         title: 'Einlass nach Wartenummer (整理番号)',
-        desc: 'Der Einlass erfolgt streng nach der auf dem Ticket aufgedruckten Nummer (z. B. A1, B1). Seien Sie ca. 15 Minuten vor Einlass (OPEN) vor Ort.'
+        desc: 'Der Einlass erfolgt streng nach der auf dem Ticket aufgedruckten Nummer (z. B. A1, B1). Seien Sie ca. 15 Minuten vor Einlass (OPEN) vor Ort.',
       },
       {
         icon: '🎒',
         title: 'Schließfächer & bequeme Kleidung',
-        desc: 'Im Stehbereich wird es eng. Nutzen Sie Schließfächer am Bahnhof oder im Club (300-400 ¥) und nehmen Sie nur das Nötigste mit in den Saal.'
+        desc: 'Im Stehbereich wird es eng. Nutzen Sie Schließfächer am Bahnhof oder im Club (300-400 ¥) und nehmen Sie nur das Nötigste mit in den Saal.',
       },
       {
         icon: '👕',
         title: 'Merchandise & Autogramme',
-        desc: 'Bandshirts und CDs werden vor und nach der Show am Merch-Stand verkauft. Oft kann man dort direkt mit den Musikern ins Gespräch kommen!'
-      }
-    ]
+        desc: 'Bandshirts und CDs werden vor und nach der Show am Merch-Stand verkauft. Oft kann man dort direkt mit den Musikern ins Gespräch kommen!',
+      },
+    ],
   },
 
   it: {
@@ -998,12 +1082,20 @@ const I18N_DICT = {
     heroTitlePrefix: 'Scopri la musica dal vivo in Giappone: ',
     heroTitleHighlight: 'Live House e Club Musicali',
     heroTitleSuffix: '',
-    heroDesc: 'Dai celebri live house di Shibuya, Shimokitazawa, Shinjuku e Koenji alle sale storiche di Kyoto. Trova i concerti di stasera, le band, gli orari e i biglietti in un solo clic.',
+    heroDesc:
+      'Dai celebri live house di Shibuya, Shimokitazawa, Shinjuku e Koenji alle sale storiche di Kyoto. Trova i concerti di stasera, le band, gli orari e i biglietti in un solo clic.',
     areaLabel: 'Area (Area)',
     genreLabel: '🎵 Genere Musicale',
+    dateLabel: '📅 Data (Date)',
     yearLabel: '📅 Anno',
     monthLabel: '🗓️ Mese',
     dayLabel: '🔢 Giorno',
+    activeFiltersLabel: 'Filtri attivi:',
+    clearAll: 'Cancella tutto',
+    cardArtist: 'Artisti',
+    cardTicket: 'Biglietto',
+    save: 'Salva',
+    saved: 'Salvato',
     allAreas: 'Tutto il Giappone / Tutte le aree',
     shibuya: 'Shibuya',
     shimokitazawa: 'Shimokitazawa',
@@ -1039,10 +1131,12 @@ const I18N_DICT = {
     statusFew: 'Ultimi biglietti',
     statusSoldout: 'SOLD OUT (Esaurito)',
     noResultsTitle: 'Nessun concerto trovato',
-    noResultsDesc: 'Prova ad ampliare i criteri di ricerca o premi "Reimposta" per visualizzare i concerti consigliati.',
+    noResultsDesc:
+      'Prova ad ampliare i criteri di ricerca o premi "Reimposta" per visualizzare i concerti consigliati.',
     noResultsBtn: 'Torna ai consigliati',
     guideSectionTitle: 'Guida ed Etichetta nei Live House in Giappone',
-    guideSectionSub: 'I consigli fondamentali per vivere al meglio il tuo primo concerto in Giappone',
+    guideSectionSub:
+      'I consigli fondamentali per vivere al meglio il tuo primo concerto in Giappone',
     modalTitleAccess: '🚶 Come Arrivare e Info Locale',
     modalTitleNote: '💡 Note del Locale & Consumazione Obbligatoria',
     modalTitleDesc: '📝 Dettagli del Concerto',
@@ -1053,35 +1147,36 @@ const I18N_DICT = {
     modalSaveBtn: '★ Salva nella Mia Lista',
     modalRemoveBtn: '★ Rimuovi dalla Lista',
     drawerTitle: '📑 Concerti Salvati',
-    drawerEmpty: 'Nessun concerto salvato.<br>Aggiungi ai preferiti gli eventi che ti interessano!',
+    drawerEmpty:
+      'Nessun concerto salvato.\nAggiungi ai preferiti gli eventi che ti interessano!',
     drawerDelete: 'Rimuovi',
     navHome: 'HOME',
     navAbout: 'CHI SIAMO',
     navContact: 'CONTATTI',
     footerText: 'JMusicSpot | Portale Generale dei Live House e Concerti in Giappone',
-    footerSub: 'Verifica i siti web ufficiali dei locali per aggiornamenti su orari e biglietti.',
+    footerSub:
+      'Verifica i siti web ufficiali dei locali per aggiornamenti su orari e biglietti.',
     guides: [
       {
         icon: '🥤',
-        title: 'Consumazione obbligatoria all\'ingresso (Drink代)',
-        desc: 'In quasi tutti i live house giapponesi è richiesto il pagamento di un drink (circa 600 ¥) all\'ingresso. Tieni a portata di mano monete o tessere come Suica/Pasmo.'
+        title: "Consumazione obbligatoria all'ingresso (Drink代)",
+        desc: "In quasi tutti i live house giapponesi è richiesto il pagamento di un drink (circa 600 ¥) all'ingresso. Tieni a portata di mano monete o tessere come Suica/Pasmo.",
       },
       {
         icon: '🎫',
-        title: 'Ingresso per numero d\'ordine (整理番号)',
-        desc: 'L\'ingresso avviene rigorosamente in base al numero stampato sul biglietto (es. A1, B1). Presentati sul posto 10-15 minuti prima dell\'apertura porte (OPEN).'
+        title: "Ingresso per numero d'ordine (整理番号)",
+        desc: "L'ingresso avviene rigorosamente in base al numero stampato sul biglietto (es. A1, B1). Presentati sul posto 10-15 minuti prima dell'apertura porte (OPEN).",
       },
       {
         icon: '🎒',
         title: 'Armadietti e comodità',
-        desc: 'Il parterre è spesso affollato. Lascia borse pesanti negli armadietti della stazione o del locale (300-400 ¥) ed entra solo con l\'essenziale.'
+        desc: "Il parterre è spesso affollato. Lascia borse pesanti negli armadietti della stazione o del locale (300-400 ¥) ed entra solo con l'essenziale.",
       },
       {
         icon: '👕',
         title: 'Merchandise e autografi',
-        desc: 'T-shirt, vinili e CD sono in vendita allo stand prima e dopo lo spettacolo. Spesso è possibile scambiare due chiacchiere direttamente con gli artisti!'
-      }
-    ]
-  }
+        desc: 'T-shirt, vinili e CD sono in vendita allo stand prima e dopo lo spettacolo. Spesso è possibile scambiare due chiacchiere direttamente con gli artisti!',
+      },
+    ],
+  },
 };
-

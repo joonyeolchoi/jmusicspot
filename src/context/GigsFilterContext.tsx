@@ -1,0 +1,329 @@
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useReducer,
+  type ReactNode,
+} from 'react';
+import { GIGS_DATABASE } from '../data/gigs';
+import { useGeolocation } from '../hooks/useGeolocation';
+import type {
+  ActiveFilterChip,
+  AreaCode,
+  Coordinates,
+  FilterChipType,
+  FilterState,
+  GenreFilter,
+  GigWithDistance,
+  LocationStatus,
+  SortOption,
+} from '../types/gig';
+import { selectAndSortGigs } from '../utils/gigFilter';
+import { useI18n } from './I18nContext';
+
+const INITIAL_FILTER_STATE: FilterState = {
+  area: 'all',
+  genre: 'all',
+  date: '',
+  keywordInput: '',
+  appliedKeyword: '',
+  sort: 'date',
+  isSearchExecuted: false,
+};
+
+type FilterAction =
+  | { type: 'SET_KEYWORD_INPUT'; payload: string }
+  | { type: 'SUBMIT_SEARCH' }
+  | { type: 'CLEAR_KEYWORD' }
+  | { type: 'SET_AREA'; payload: AreaCode }
+  | { type: 'SET_GENRE'; payload: GenreFilter }
+  | { type: 'SET_DATE'; payload: string }
+  | { type: 'CLEAR_DATE' }
+  | { type: 'SET_SORT'; payload: SortOption }
+  | { type: 'REMOVE_CHIP'; payload: FilterChipType }
+  | { type: 'RESET_FILTERS' };
+
+function filterReducer(state: FilterState, action: FilterAction): FilterState {
+  switch (action.type) {
+    case 'SET_KEYWORD_INPUT':
+      return { ...state, keywordInput: action.payload };
+    case 'SUBMIT_SEARCH':
+      return {
+        ...state,
+        appliedKeyword: state.keywordInput.trim(),
+        isSearchExecuted: true,
+      };
+    case 'CLEAR_KEYWORD':
+      return {
+        ...state,
+        keywordInput: '',
+        appliedKeyword: '',
+        isSearchExecuted: true,
+      };
+    case 'SET_AREA':
+      return {
+        ...state,
+        area: action.payload,
+        appliedKeyword: state.keywordInput.trim(),
+        isSearchExecuted: true,
+      };
+    case 'SET_GENRE':
+      return {
+        ...state,
+        genre: action.payload,
+        appliedKeyword: state.keywordInput.trim(),
+        isSearchExecuted: true,
+      };
+    case 'SET_DATE':
+      return {
+        ...state,
+        date: action.payload,
+        appliedKeyword: state.keywordInput.trim(),
+        isSearchExecuted: true,
+      };
+    case 'CLEAR_DATE':
+      return {
+        ...state,
+        date: '',
+        isSearchExecuted: true,
+      };
+    case 'SET_SORT':
+      return { ...state, sort: action.payload };
+    case 'REMOVE_CHIP':
+      switch (action.payload) {
+        case 'keyword':
+          return {
+            ...state,
+            keywordInput: '',
+            appliedKeyword: '',
+            isSearchExecuted: true,
+          };
+        case 'area':
+          return { ...state, area: 'all', isSearchExecuted: true };
+        case 'genre':
+          return { ...state, genre: 'all', isSearchExecuted: true };
+        case 'date':
+          return { ...state, date: '', isSearchExecuted: true };
+      }
+      return state;
+    case 'RESET_FILTERS':
+      return INITIAL_FILTER_STATE;
+    default:
+      return state;
+  }
+}
+
+const AREA_TRANSLATION_KEY: Record<Exclude<AreaCode, 'all'>, 'shibuya' | 'shimokitazawa' | 'shinjuku' | 'koenji' | 'roppongi' | 'kansai'> = {
+  shibuya: 'shibuya',
+  shimokitazawa: 'shimokitazawa',
+  shinjuku: 'shinjuku',
+  koenji: 'koenji',
+  roppongi: 'roppongi',
+  kansai: 'kansai',
+};
+
+interface GigsFilterContextValue {
+  filters: FilterState;
+  displayedGigs: readonly GigWithDistance[];
+  allGigsWithDistance: readonly GigWithDistance[];
+  activeChips: readonly ActiveFilterChip[];
+  userCoords: Coordinates | null;
+  locationStatus: LocationStatus;
+  setKeywordInput: (value: string) => void;
+  submitSearch: () => void;
+  clearKeyword: () => void;
+  setArea: (area: AreaCode) => void;
+  setGenre: (genre: GenreFilter) => void;
+  setDate: (date: string) => void;
+  clearDate: () => void;
+  setSort: (sort: SortOption) => void;
+  sortByDistance: () => void;
+  requestUserLocation: (autoSortDistance?: boolean) => void;
+  removeChip: (type: FilterChipType) => void;
+  resetFilters: () => void;
+}
+
+const GigsFilterContext = createContext<GigsFilterContextValue | null>(null);
+
+export function GigsFilterProvider({ children }: { children: ReactNode }) {
+  const { t } = useI18n();
+  const [filters, dispatch] = useReducer(filterReducer, INITIAL_FILTER_STATE);
+  const { userCoords, locationStatus, requestLocation } = useGeolocation();
+
+  const displayedGigs = useMemo(
+    () => selectAndSortGigs(GIGS_DATABASE, filters, userCoords),
+    [filters, userCoords],
+  );
+
+  const allGigsWithDistance = useMemo(
+    () =>
+      selectAndSortGigs(
+        GIGS_DATABASE,
+        {
+          isSearchExecuted: true,
+          area: 'all',
+          genre: 'all',
+          date: '',
+          appliedKeyword: '',
+          sort: filters.sort,
+        },
+        userCoords,
+      ),
+    [filters.sort, userCoords],
+  );
+
+  const activeChips = useMemo<ActiveFilterChip[]>(() => {
+    const chips: ActiveFilterChip[] = [];
+
+    if (filters.appliedKeyword.trim() !== '') {
+      chips.push({
+        type: 'keyword',
+        label: `"${filters.appliedKeyword}"`,
+        icon: '🔍',
+      });
+    }
+
+    if (filters.area !== 'all') {
+      chips.push({
+        type: 'area',
+        label: t(AREA_TRANSLATION_KEY[filters.area]),
+        icon: '📍',
+      });
+    }
+
+    if (filters.genre !== 'all') {
+      chips.push({
+        type: 'genre',
+        label: filters.genre,
+        icon: '🎵',
+      });
+    }
+
+    if (filters.date !== '') {
+      chips.push({
+        type: 'date',
+        label: filters.date,
+        icon: '📅',
+      });
+    }
+
+    return chips;
+  }, [filters.appliedKeyword, filters.area, filters.genre, filters.date, t]);
+
+  const setKeywordInput = useCallback((value: string) => {
+    dispatch({ type: 'SET_KEYWORD_INPUT', payload: value });
+  }, []);
+
+  const submitSearch = useCallback(() => {
+    dispatch({ type: 'SUBMIT_SEARCH' });
+  }, []);
+
+  const clearKeyword = useCallback(() => {
+    dispatch({ type: 'CLEAR_KEYWORD' });
+  }, []);
+
+  const setArea = useCallback((area: AreaCode) => {
+    dispatch({ type: 'SET_AREA', payload: area });
+  }, []);
+
+  const setGenre = useCallback((genre: GenreFilter) => {
+    dispatch({ type: 'SET_GENRE', payload: genre });
+  }, []);
+
+  const setDate = useCallback((date: string) => {
+    dispatch({ type: 'SET_DATE', payload: date });
+  }, []);
+
+  const clearDate = useCallback(() => {
+    dispatch({ type: 'CLEAR_DATE' });
+  }, []);
+
+  const setSort = useCallback((sort: SortOption) => {
+    dispatch({ type: 'SET_SORT', payload: sort });
+  }, []);
+
+  const requestUserLocation = useCallback(
+    (autoSortDistance = true) => {
+      requestLocation(() => {
+        if (autoSortDistance) {
+          dispatch({ type: 'SET_SORT', payload: 'distance' });
+        }
+      });
+    },
+    [requestLocation],
+  );
+
+  const sortByDistance = useCallback(() => {
+    if (!userCoords) {
+      requestUserLocation(true);
+    } else {
+      dispatch({ type: 'SET_SORT', payload: 'distance' });
+    }
+  }, [userCoords, requestUserLocation]);
+
+  const removeChip = useCallback((type: FilterChipType) => {
+    dispatch({ type: 'REMOVE_CHIP', payload: type });
+  }, []);
+
+  const resetFilters = useCallback(() => {
+    dispatch({ type: 'RESET_FILTERS' });
+  }, []);
+
+  const value = useMemo<GigsFilterContextValue>(
+    () => ({
+      filters,
+      displayedGigs,
+      allGigsWithDistance,
+      activeChips,
+      userCoords,
+      locationStatus,
+      setKeywordInput,
+      submitSearch,
+      clearKeyword,
+      setArea,
+      setGenre,
+      setDate,
+      clearDate,
+      setSort,
+      sortByDistance,
+      requestUserLocation,
+      removeChip,
+      resetFilters,
+    }),
+    [
+      filters,
+      displayedGigs,
+      allGigsWithDistance,
+      activeChips,
+      userCoords,
+      locationStatus,
+      setKeywordInput,
+      submitSearch,
+      clearKeyword,
+      setArea,
+      setGenre,
+      setDate,
+      clearDate,
+      setSort,
+      sortByDistance,
+      requestUserLocation,
+      removeChip,
+      resetFilters,
+    ],
+  );
+
+  return (
+    <GigsFilterContext.Provider value={value}>
+      {children}
+    </GigsFilterContext.Provider>
+  );
+}
+
+export function useGigsFilter(): GigsFilterContextValue {
+  const ctx = useContext(GigsFilterContext);
+  if (!ctx) {
+    throw new Error('useGigsFilter must be used within a GigsFilterProvider');
+  }
+  return ctx;
+}

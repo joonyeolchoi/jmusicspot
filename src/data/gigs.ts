@@ -1,10 +1,11 @@
+import type { Gig } from '../types/gig';
+
 /**
- * JMusicSpot Database (日本語版)
+ * JMusicSpot Database
  * 日本全国（渋谷、下北沢、新宿、高円寺、六本木、大阪・京都など）の
  * 主要ライブハウス＆公演スケジュールデータベース
  */
-
-const GIGS_DATABASE = [
+export const GIGS_DATABASE: readonly Gig[] = [
   {
     id: 'gig-01',
     date: '2026-10-28',
@@ -13,7 +14,8 @@ const GIGS_DATABASE = [
     areaName: '東京・渋谷',
     venue: 'Spotify O-EAST',
     title: 'TOKYO AUTUMN SOUNDS 2026',
-    poster: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80',
+    poster:
+      'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80',
     genre: 'City Pop / Neo Soul',
     headliner: 'Suchmos Revival Session',
     artists: ['Suchmos Revival Session', 'Yogee New Waves', 'Kroi'],
@@ -30,8 +32,10 @@ const GIGS_DATABASE = [
     lng: 139.6953,
     mapQuery: 'Spotify O-EAST',
     recommended: true,
-    description: '都会の夜を彩る洗練されたグルーヴとメロウなメロディ。日本のネオ・シティポップを牽引するトップアーティストたちが集う一夜限りのスペシャルナイト。',
-    venueNote: '入場時に別途ドリンク代（600円、現金または交通系IC）が必要です。コインロッカーは館内外に多数設置されています。'
+    description:
+      '都会の夜を彩る洗練されたグルーヴとメロウなメロディ。日本のネオ・シティポップを牽引するトップアーティストたちが集う一夜限りのスペシャルナイト。',
+    venueNote:
+      '入場時に別途ドリンク代（600円、現金または交通系IC）が必要です。コインロッカーは館内外に多数設置されています。',
   },
   {
     id: 'gig-02',
@@ -57,8 +61,10 @@ const GIGS_DATABASE = [
     lng: 139.6677,
     mapQuery: '下北沢SHELTER',
     recommended: true,
-    description: '下北沢のインディーズシーンの聖地であり、アニメ『ぼっち・ざ・ろっく！』のモデルとしても知られる名門ライブハウス。至近距離で鳴り響く生音の迫力を体感できます。',
-    venueNote: '階段を降りた地下にあります。整列時は近隣の迷惑にならないようスタッフの指示に従って並びましょう。'
+    description:
+      '下北沢のインディーズシーンの聖地であり、アニメ『ぼっち・ざ・ろっく！』のモデルとしても知られる名門ライブハウス。至近距離で鳴り響く生音の迫力を体感できます。',
+    venueNote:
+      '階段を降りた地下にあります。整列時は近隣の迷惑にならないようスタッフの指示に従って並びましょう。',
   },
   {
     id: 'gig-03',
@@ -68,7 +74,8 @@ const GIGS_DATABASE = [
     areaName: '東京・新宿',
     venue: '新宿LOFT (Shinjuku LOFT)',
     title: 'KABUKICHO ROCK EXPLOSION',
-    poster: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80',
+    poster:
+      'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80',
     genre: 'J-Rock / Punk',
     headliner: 'The Telephones',
     artists: ['The Telephones', 'ポルカドットスティングレイ', 'Age Factory'],
@@ -85,8 +92,10 @@ const GIGS_DATABASE = [
     lng: 139.7027,
     mapQuery: '新宿LOFT',
     recommended: true,
-    description: '1976年創業、日本のロック史を創り続けてきた老舗中の老舗。市松模様の床がシンボルのメインステージで繰り広げられる熱気あふれるライブパフォーマンス。',
-    venueNote: '併設のバースペース（LOFT BAR）では飲食も楽しめます。再入場は公演ごとに規定が異なります。'
+    description:
+      '1976年創業、日本のロック史を創り続けてきた老舗中の老舗。市松模様の床がシンボルのメインステージで繰り広げられる熱気あふれるライブパフォーマンス。',
+    venueNote:
+      '併設のバースペース（LOFT BAR）では飲食も楽しめます。再入場は公演ごとに規定が異なります。',
   },
   {
     id: 'gig-04',
@@ -108,12 +117,14 @@ const GIGS_DATABASE = [
     capacity: '着席 約300席 (全席テーブル＆ソファ)',
     address: '東京都港区赤坂9-7-4 東京ミッドタウン ガーデンテラス4F',
     access: '都営大江戸線・東京メトロ日比谷線 六本木駅 8番出口直結',
-    lat: 35.6660,
+    lat: 35.666,
     lng: 139.7303,
     mapQuery: 'Billboard Live TOKYO',
     recommended: true,
-    description: 'ステージ背面の高透過ガラスから六本木の夜景を一望できるラグジュアリーなライブレストラン。上質な食事やお酒を片手に極上の音楽を堪能できます。',
-    venueNote: 'スマートカジュアルな服装が推奨されます。テーブル席でのフード・ドリンクのオーダーが可能です。'
+    description:
+      'ステージ背面の高透過ガラスから六本木の夜景を一望できるラグジュアリーなライブレストラン。上質な食事やお酒を片手に極上の音楽を堪能できます。',
+    venueNote:
+      'スマートカジュアルな服装が推奨されます。テーブル席でのフード・ドリンクのオーダーが可能です。',
   },
   {
     id: 'gig-05',
@@ -136,11 +147,13 @@ const GIGS_DATABASE = [
     address: '東京都渋谷区宇田川町13-17 ライズビル2F',
     access: '渋谷駅 ハチ公口より徒歩6分（渋谷パルコ向かい）',
     lat: 35.6618,
-    lng: 139.6980,
+    lng: 139.698,
     mapQuery: 'WWW X 渋谷',
     recommended: false,
-    description: '元映画館を改装した抜群の音響と天井高を誇るスペース。次世代のポップミュージックとエレクトロニックサウンドがフロアを揺らします。',
-    venueNote: '1Fの姉妹店「WWW」とお間違えのないようエスカレーターで2Fへお進みください。'
+    description:
+      '元映画館を改装した抜群の音響と天井高を誇るスペース。次世代のポップミュージックとエレクトロニックサウンドがフロアを揺らします。',
+    venueNote:
+      '1Fの姉妹店「WWW」とお間違えのないようエスカレーターで2Fへお進みください。',
   },
   {
     id: 'gig-06',
@@ -152,7 +165,11 @@ const GIGS_DATABASE = [
     title: 'KOENJI UNDERGROUND CIRCUIT 2026',
     genre: 'Shoegaze / Post-Rock',
     headliner: 'きのこ帝国 (Cover/Tribute Ensemble)',
-    artists: ['Cruyff in the Bedroom', 'For Tracy Hyde Alumni', 'Luminous Orange'],
+    artists: [
+      'Cruyff in the Bedroom',
+      'For Tracy Hyde Alumni',
+      'Luminous Orange',
+    ],
     openTime: '17:00',
     startTime: '17:45',
     advPrice: '¥3,500',
@@ -166,8 +183,10 @@ const GIGS_DATABASE = [
     lng: 139.6506,
     mapQuery: '高円寺HIGH',
     recommended: false,
-    description: 'サブカルチャーとバンドの街・高円寺の代表的ライブハウス。ディレイとリバーブの効いた美しいギターノイズが心地よく空間を満たします。',
-    venueNote: '高円寺の古着屋街・純情商店街の散策と合わせて楽しむのがおすすめです。'
+    description:
+      'サブカルチャーとバンドの街・高円寺の代表的ライブハウス。ディレイとリバーブの効いた美しいギターノイズが心地よく空間を満たします。',
+    venueNote:
+      '高円寺の古着屋街・純情商店街の散策と合わせて楽しむのがおすすめです。',
   },
   {
     id: 'gig-07',
@@ -177,7 +196,8 @@ const GIGS_DATABASE = [
     areaName: '東京・渋谷',
     venue: '渋谷CLUB QUATTRO',
     title: 'SHIBUYA ACOUSTIC GARDEN',
-    poster: 'https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=800&q=80',
+    poster:
+      'https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=800&q=80',
     genre: 'Acoustic / Folk Rock',
     headliner: '折坂悠太 (Orisaka Yuta Solo)',
     artists: ['折坂悠太 (合奏)', '青葉市子 (Ichiko Aoba)'],
@@ -194,8 +214,10 @@ const GIGS_DATABASE = [
     lng: 139.6985,
     mapQuery: '渋谷CLUB QUATTRO',
     recommended: false,
-    description: '1988年オープン、日本全国のクアトロの原点。伝統的な日本の歌唱法とモダンなフォークサウンドが融合した心に染み入る歌声をお届けします。',
-    venueNote: '入場整理番号順での入場となります。開場時間の15分前には階段スペースに集合してください。'
+    description:
+      '1988年オープン、日本全国のクアトロの原点。伝統的な日本の歌唱法とモダンなフォークサウンドが融合した心に染み入る歌声をお届けします。',
+    venueNote:
+      '入場整理番号順での入場となります。開場時間の15分前には階段スペースに集合してください。',
   },
   {
     id: 'gig-08',
@@ -221,31 +243,9 @@ const GIGS_DATABASE = [
     lng: 135.7645,
     mapQuery: '京都 磔磔',
     recommended: false,
-    description: '大正時代の酒蔵をそのまま改装した、日本を代表する歴史的ライブハウス。木の梁と土壁が創り出す芳醇な天然のアコースティック音響が格別です。',
-    venueNote: '歴史ある木造建築のため禁煙です。京都の路地裏の風情ある街並みの中に佇んでいます。'
-  }
-];
-
-// 日本のライブハウス初心者のための基本マナー＆エチケットガイド
-const LIVEHOUSE_GUIDE = [
-  {
-    icon: '🥤',
-    title: '入場時のドリンク代システム（Drink代）',
-    desc: '日本のほぼ全てのライブハウスでは、チケット代とは別に入場時に「ドリンク代（通常600円）」を支払います。現金（小銭）または交通系ICをあらかじめ準備しておくとスムーズです。'
+    description:
+      '大正時代の酒蔵をそのまま改装した、日本を代表する歴史的ライブハウス。木の梁と土壁が創り出す芳醇な天然のアコースティック音響が格別です。',
+    venueNote:
+      '歴史ある木造建築のため禁煙です。京都の路地裏の風情ある街並みの中に佇んでいます。',
   },
-  {
-    icon: '🎫',
-    title: '整理番号（整理券）による入場順',
-    desc: 'チケットに記載された「整理番号（A1〜、B1〜等）」の若い順に入場します。開場時間（OPEN）の10〜15分前には会場前の集合場所に待機しておきましょう。'
-  },
-  {
-    icon: '🎒',
-    title: 'コインロッカーと身軽な観覧マナー',
-    desc: 'スタンディングフロアでは大きな荷物は他のお客様の邪魔になります。最寄り駅やライブハウス内のコインロッカー（300〜400円）に預け、貴重品だけ持って入場しましょう。'
-  },
-  {
-    icon: '👕',
-    title: '物販（グッズ販売）とサイン会',
-    desc: 'アーティストのTシャツやCD・グッズは、開演前または終演後の「物販エリア」で購入できます。出演者本人と直接話せる貴重な機会になることもあります。'
-  }
 ];

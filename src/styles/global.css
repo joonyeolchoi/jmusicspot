@@ -1,50 +1,47 @@
 /* ==========================================================================
    JMusicSpot | 日本のライブハウス＆音楽スポット総合検索
-   Warm Dark Theme - 고가독성 모던 UI 디자인 시스템
+   Warm Dark Theme - High-Readability Modern UI Design System
    ========================================================================== */
 
-/* --------------------------------------------------------------------------
-   0. Design Tokens & Variables
-   -------------------------------------------------------------------------- */
 :root {
-  /* 명도 계층 (Warm Dark Surface Elevation) */
-  --bg-body: #131211;           /* 가장 깊고 차분한 웜 다크 베이스 */
+  /* Surface Elevation */
+  --bg-body: #131211;
   --bg-header: rgba(19, 18, 17, 0.94);
-  --bg-surface: #1C1A18;        /* 검색 패널, 모달 본문 */
-  --bg-surface-elevated: #23201D; /* 카드 본문, 드롭다운 */
-  --bg-surface-hover: #292522;   /* 호버 상태 */
-  --bg-input: #23201D;          /* 입력창 및 셀렉트 박스 */
+  --bg-surface: #1c1a18;
+  --bg-surface-elevated: #23201d;
+  --bg-surface-hover: #292522;
+  --bg-input: #23201d;
 
-  /* 테두리 (Borders) */
-  --border-subtle: #2F2A26;     /* 기본 구분선 */
-  --border-card: #38322D;       /* 카드 테두리 */
-  --border-card-hover: #5A4E45; /* 카드 호버 테두리 */
-  --border-input: #3E3732;      /* 인풋 테두리 */
-  --border-input-focus: #C83C3C;/* 포커스 테두리 */
+  /* Borders */
+  --border-subtle: #2f2a26;
+  --border-card: #38322d;
+  --border-card-hover: #5a4e45;
+  --border-input: #3e3732;
+  --border-input-focus: #c83c3c;
 
-  /* 텍스트 명도 및 가독성 (High Readability Hierarchy) */
-  --text-primary: #F7F5F0;      /* 타이틀, 헤드라인 (명도 97%, 오프화이트) */
-  --text-secondary: #D8D0C5;    /* 본문, 핵심 메타 (명도 82%, 또렷한 가독성) */
-  --text-muted: #A89E93;        /* 보조 레이블, 캡션 (명도 65%) */
-  --text-placeholder: #787067;  /* 플레이스홀더 */
+  /* Typography Colors */
+  --text-primary: #f7f5f0;
+  --text-secondary: #d8d0c5;
+  --text-muted: #a89e93;
+  --text-placeholder: #787067;
 
-  /* 절제된 포인트 컬러 (Restricted Accent Colors) */
-  --accent-vermilion: #C83C3C;        /* 주홍색: 검색 실행, 매진 상태 */
-  --accent-vermilion-hover: #D84848;
+  /* Accent Colors */
+  --accent-vermilion: #c83c3c;
+  --accent-vermilion-hover: #d84848;
   --accent-vermilion-soft: rgba(200, 60, 60, 0.15);
-  --accent-gold: #C5A059;             /* 골드: 활성 정렬, 별표, 헤드라이너 */
-  --accent-gold-light: #DFC288;
+  --accent-gold: #c5a059;
+  --accent-gold-light: #dfc288;
   --accent-gold-soft: rgba(197, 160, 89, 0.14);
 
-  /* 상태 컬러 (Status Colors) */
+  /* Status Colors */
   --status-few-bg: rgba(230, 140, 50, 0.15);
-  --status-few-text: #F3A45C;
+  --status-few-text: #f3a45c;
   --status-soldout-bg: rgba(200, 60, 60, 0.18);
-  --status-soldout-text: #FF7E75;
+  --status-soldout-text: #ff7e75;
   --status-available-bg: rgba(76, 175, 80, 0.15);
-  --status-available-text: #92D795;
+  --status-available-text: #92d795;
 
-  /* 그림자 & 라운딩 (Shadows & Radii) */
+  /* Radii & Shadows */
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
@@ -53,10 +50,12 @@
   --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.6);
   --shadow-modal: 0 20px 48px rgba(0, 0, 0, 0.85);
 
-  /* 폰트 패밀리 (고딕 계열 Sans-serif) */
-  --font-sans: -apple-system, BlinkMacSystemFont, "Pretendard Variable", Pretendard, "Noto Sans JP", "Noto Sans KR", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Font Family */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Pretendard Variable',
+    Pretendard, 'Noto Sans JP', 'Noto Sans KR', 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
 
-  /* 하위 호환성용 색상 매핑 (모달 및 드로어 인라인 스타일 완벽 승계) */
+  /* Semantic Aliases */
   --color-gold: var(--accent-gold);
   --color-gold-light: var(--accent-gold-light);
   --color-vermilion: var(--accent-vermilion);
@@ -72,7 +71,9 @@
 /* --------------------------------------------------------------------------
    1. Base & Reset
    -------------------------------------------------------------------------- */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -93,14 +94,12 @@ body {
   line-height: 1.6;
   min-height: 100vh;
   overflow-x: hidden;
-  /* 번잡한 격자선 패턴 제거, 눈이 편안한 은은한 앰비언트 글로우만 가볍게 적용 */
-  background-image: radial-gradient(ellipse 90% 320px at 50% 0%, rgba(200, 60, 60, 0.04) 0%, transparent 70%);
+  background-image: radial-gradient(
+    ellipse 90% 320px at 50% 0%,
+    rgba(200, 60, 60, 0.04) 0%,
+    transparent 70%
+  );
   background-repeat: no-repeat;
-}
-
-/* 벚꽃 캔버스 제거/비활성화 (요구사항 1: 시각적 분산 제거) */
-.sakura-canvas {
-  display: none !important;
 }
 
 .container {
@@ -155,7 +154,7 @@ header {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #FFFFFF;
+  color: #ffffff;
   font-weight: 700;
   font-size: 18px;
   box-shadow: 0 2px 8px rgba(200, 60, 60, 0.35);
@@ -186,7 +185,6 @@ header {
   gap: 10px;
 }
 
-/* 공통 Zen 버튼 */
 .zen-btn {
   background: var(--bg-surface-elevated);
   border: 1px solid var(--border-card);
@@ -211,25 +209,29 @@ header {
 .zen-btn.vermilion {
   background: var(--accent-vermilion);
   border-color: var(--accent-vermilion);
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 .zen-btn.vermilion:hover {
   background: var(--accent-vermilion-hover);
   border-color: var(--accent-vermilion-hover);
-  color: #FFFFFF;
+  color: #ffffff;
+}
+
+.zen-btn-center {
+  margin: 0 auto;
 }
 
 .saved-count-badge {
   background: var(--accent-vermilion);
-  color: #FFFFFF;
+  color: #ffffff;
   border-radius: 10px;
   padding: 1px 7px;
   font-size: 0.72rem;
   font-weight: 700;
 }
 
-/* 언어 선택 드롭다운 */
+/* Language Dropdown */
 .lang-selector-wrap {
   position: relative;
 }
@@ -306,7 +308,7 @@ header {
   font-size: 1.1rem;
 }
 
-/* 햄버거 메뉴 버튼 */
+/* Hamburger Menu Button */
 .hamburger-btn {
   width: 38px;
   height: 36px;
@@ -336,7 +338,7 @@ header {
 }
 
 /* --------------------------------------------------------------------------
-   3. Hero Section (Compact & Content-first)
+   3. Hero Section
    -------------------------------------------------------------------------- */
 .hero-section {
   padding: 16px 0 14px;
@@ -364,7 +366,7 @@ header {
   gap: 5px;
   background: var(--accent-vermilion-soft);
   border: 1px solid rgba(200, 60, 60, 0.3);
-  color: #FFA59E;
+  color: #ffa59e;
   font-size: 0.75rem;
   font-weight: 600;
   padding: 2px 10px;
@@ -409,7 +411,6 @@ header {
   gap: 14px;
 }
 
-/* 4.1 한 줄 메인 검색바 (요구사항 6) */
 .search-bar-row {
   display: flex;
   gap: 10px;
@@ -482,7 +483,7 @@ header {
 
 .search-submit-btn {
   background-color: var(--accent-vermilion);
-  color: #FFFFFF;
+  color: #ffffff;
   border: none;
   border-radius: var(--radius-sm);
   padding: 11px 22px;
@@ -505,7 +506,6 @@ header {
   transform: scale(0.98);
 }
 
-/* 4.2 필터 컨트롤 바 (지역, 장르, 달력형 날짜, 리셋) (요구사항 5) */
 .filter-controls-row {
   display: grid;
   grid-template-columns: 1fr 1fr 1.1fr auto;
@@ -573,7 +573,6 @@ header {
   padding: 8px;
 }
 
-/* 달력형 날짜 선택기 (요구사항 5) */
 .date-input-wrap {
   position: relative;
   display: flex;
@@ -591,7 +590,7 @@ header {
   font-size: 0.88rem;
   font-weight: 500;
   font-family: inherit;
-  color-scheme: dark; /* 브라우저 캘린더 팝업 다크모드 적용 */
+  color-scheme: dark;
   cursor: pointer;
   transition: all 0.2s ease;
 }
@@ -625,7 +624,6 @@ header {
   color: var(--text-primary);
 }
 
-/* 조건 리셋 버튼 */
 .btn-filter-reset {
   height: 38px;
   padding: 0 14px;
@@ -650,7 +648,6 @@ header {
   color: var(--text-primary);
 }
 
-/* 4.3 선택된 필터 칩 영역 (요구사항 6) */
 .active-filter-chips-wrap {
   display: flex;
   align-items: center;
@@ -729,7 +726,7 @@ header {
 }
 
 /* --------------------------------------------------------------------------
-   5. Results Meta Bar (정렬 및 현재 위치)
+   5. Results Meta Bar
    -------------------------------------------------------------------------- */
 .main-content {
   padding: 16px 0 50px;
@@ -763,7 +760,7 @@ header {
   border-radius: 12px;
   background: var(--accent-vermilion-soft);
   border: 1px solid rgba(200, 60, 60, 0.3);
-  color: #FFA59E;
+  color: #ffa59e;
 }
 
 .results-type-badge.search-mode {
@@ -835,7 +832,7 @@ header {
 }
 
 /* --------------------------------------------------------------------------
-   6. Gig Cards Grid (요구사항 7, 8, 9 완벽 구현)
+   6. Gig Cards Grid & Empty State
    -------------------------------------------------------------------------- */
 .gigs-grid {
   display: grid;
@@ -843,7 +840,35 @@ header {
   gap: 20px;
 }
 
-/* 통일된 카드 컨테이너 */
+.empty-results-card {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 50px 20px;
+  background: rgba(30, 28, 26, 0.7);
+  border: 1px dashed var(--border-wood);
+  border-radius: 8px;
+}
+
+.empty-results-icon {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.empty-results-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 18px;
+  color: var(--color-paper);
+  margin-bottom: 8px;
+}
+
+.empty-results-desc {
+  color: var(--color-paper-sub);
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: 500px;
+  margin: 0 auto 18px;
+}
+
 .wa-card {
   background: var(--bg-surface-elevated);
   border: 1px solid var(--border-card);
@@ -862,12 +887,11 @@ header {
   box-shadow: var(--shadow-card-hover);
 }
 
-/* 포스터가 있는 경우의 썸네일 영역 (요구사항 9) */
 .card-poster-wrap {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: #11100F;
+  background: #11100f;
   overflow: hidden;
 }
 
@@ -888,7 +912,7 @@ header {
   right: 8px;
   background: rgba(0, 0, 0, 0.75);
   backdrop-filter: blur(4px);
-  color: #FFFFFF;
+  color: #ffffff;
   font-size: 0.72rem;
   padding: 2px 8px;
   border-radius: 4px;
@@ -896,7 +920,6 @@ header {
   border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-/* 카드 내부 본문 (내부 패딩과 높이 통일) (요구사항 8) */
 .card-inner {
   padding: 18px;
   display: flex;
@@ -905,7 +928,6 @@ header {
   flex: 1;
 }
 
-/* 1. 날짜 우선순위 1 (요구사항 7) */
 .card-priority-date {
   display: flex;
   justify-content: space-between;
@@ -987,20 +1009,18 @@ header {
   border: 1px solid rgba(230, 140, 50, 0.35);
 }
 
-/* 2. 공연 제목 우선순위 2 (요구사항 7) */
 .card-priority-title {
   font-size: 1.15rem;
   font-weight: 700;
   line-height: 1.4;
   color: var(--text-primary);
-  min-height: 2.8em; /* 2줄 기준 고정 높이로 카드 균일성 확보 */
+  min-height: 2.8em;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-/* 3. 아티스트 우선순위 3 (요구사항 7) */
 .card-priority-artists {
   display: flex;
   flex-direction: column;
@@ -1040,7 +1060,6 @@ header {
   font-weight: 600;
 }
 
-/* 4. 공연장 / 지역 우선순위 4 (요구사항 7) */
 .card-priority-venue {
   display: flex;
   justify-content: space-between;
@@ -1093,7 +1112,6 @@ header {
   border-radius: 3px;
 }
 
-/* 5. 시간 우선순위 5 (요구사항 7) */
 .card-priority-time {
   display: flex;
   align-items: center;
@@ -1120,7 +1138,6 @@ header {
   margin-left: 2px;
 }
 
-/* 6. 가격 우선순위 6 (요구사항 7) */
 .card-priority-price {
   display: flex;
   align-items: baseline;
@@ -1150,7 +1167,6 @@ header {
   font-size: 0.78rem;
 }
 
-/* 카드 하단 액션 버튼 (통일된 위치) */
 .card-actions {
   margin-top: auto;
   padding-top: 12px;
@@ -1212,7 +1228,7 @@ header {
 }
 
 /* --------------------------------------------------------------------------
-   7. Guide Section (ライブハウスマナー＆観覧ガイド)
+   7. Guide Section
    -------------------------------------------------------------------------- */
 .guide-section {
   padding: 40px 0;
@@ -1282,10 +1298,21 @@ footer {
   font-size: 0.82rem;
 }
 
+.footer-main {
+  margin-bottom: 6px;
+}
+
+.footer-sub {
+  font-size: 11px;
+  opacity: 0.6;
+}
+
 /* --------------------------------------------------------------------------
    9. Modals & Drawers
    -------------------------------------------------------------------------- */
-.modal-backdrop, .drawer-backdrop, .nav-backdrop {
+.modal-backdrop,
+.drawer-backdrop,
+.nav-backdrop {
   position: fixed;
   top: 0;
   left: 0;
@@ -1303,7 +1330,9 @@ footer {
   justify-content: center;
 }
 
-.modal-backdrop.open, .drawer-backdrop.open, .nav-backdrop.open {
+.modal-backdrop.open,
+.drawer-backdrop.open,
+.nav-backdrop.open {
   opacity: 1;
   pointer-events: auto;
 }
@@ -1333,6 +1362,34 @@ footer {
   position: relative;
 }
 
+.modal-eyebrow {
+  font-size: 13px;
+  color: var(--color-gold);
+}
+
+.modal-subtitle {
+  font-size: 13px;
+  color: var(--color-paper-sub);
+}
+
+.modal-datetime {
+  font-size: 13px;
+  color: var(--color-paper-sub);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.modal-datetime-sep {
+  opacity: 0.6;
+}
+
+.modal-est-end-badge {
+  color: var(--color-gold-light);
+  font-size: 12px;
+}
+
 .modal-title {
   font-size: 1.3rem;
   font-weight: 700;
@@ -1354,6 +1411,10 @@ footer {
   border-radius: 4px;
 }
 
+.btn-close-modal-inline {
+  position: static;
+}
+
 .btn-close-modal:hover {
   color: var(--text-primary);
 }
@@ -1372,11 +1433,55 @@ footer {
   padding: 12px 14px;
 }
 
+.info-panel.accent-gold {
+  border-left: 3px solid var(--color-gold);
+}
+
+.info-panel.accent-vermilion {
+  border-left: 3px solid var(--color-vermilion);
+}
+
 .info-panel-title {
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--accent-gold-light);
   margin-bottom: 4px;
+}
+
+.info-panel-title.note-title {
+  color: #fca297;
+}
+
+.info-panel-text {
+  font-size: 13px;
+  color: var(--color-paper-sub);
+  line-height: 1.7;
+}
+
+.info-panel-artists {
+  font-size: 13px;
+  color: var(--color-paper);
+}
+
+.info-panel-price {
+  font-size: 13px;
+  color: var(--color-gold-light);
+}
+
+.info-panel-meta-row {
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.info-panel-meta-access {
+  font-size: 12px;
+  color: var(--color-gold);
+  margin-bottom: 4px;
+}
+
+.info-panel-meta-capacity {
+  font-size: 12px;
+  color: var(--color-paper-dim);
 }
 
 .modal-footer {
@@ -1387,8 +1492,9 @@ footer {
   gap: 10px;
 }
 
-/* 사이드 드로어 (마이리스트 & 메뉴) */
-.drawer-panel, .nav-panel {
+/* Side Drawers */
+.drawer-panel,
+.nav-panel {
   position: fixed;
   top: 0;
   right: 0;
@@ -1410,7 +1516,8 @@ footer {
   transform: translateX(0);
 }
 
-.drawer-header, .nav-header {
+.drawer-header,
+.nav-header {
   padding: 18px 20px;
   border-bottom: 1px solid var(--border-subtle);
   display: flex;
@@ -1418,7 +1525,8 @@ footer {
   align-items: center;
 }
 
-.drawer-title, .nav-title {
+.drawer-title,
+.nav-title {
   font-size: 1rem;
   font-weight: 700;
   color: var(--text-primary);
@@ -1433,6 +1541,76 @@ footer {
   flex: 1;
 }
 
+.drawer-empty {
+  text-align: center;
+  padding: 40px 10px;
+  color: var(--color-paper-sub);
+  font-size: 13px;
+  white-space: pre-line;
+  line-height: 1.6;
+}
+
+.drawer-empty-icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.drawer-gig-card {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border-wood);
+  border-radius: 6px;
+  padding: 14px;
+}
+
+.drawer-gig-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--color-gold);
+  margin-bottom: 4px;
+}
+
+.drawer-gig-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 14px;
+  color: var(--color-paper);
+  font-weight: 600;
+  margin-bottom: 4px;
+  cursor: pointer;
+}
+
+.drawer-gig-title:hover {
+  color: var(--accent-gold-light);
+}
+
+.drawer-gig-venue {
+  font-size: 12px;
+  color: var(--color-paper-sub);
+  margin-bottom: 10px;
+}
+
+.drawer-gig-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.drawer-gig-time {
+  font-size: 11px;
+  color: var(--color-paper-dim);
+}
+
+.drawer-gig-est {
+  color: #d4a373;
+}
+
+.drawer-delete-btn {
+  padding: 2px 8px;
+  font-size: 11px;
+  border-color: rgba(201, 58, 43, 0.4);
+  color: #fca297;
+}
+
 .nav-links {
   list-style: none;
   padding: 12px 0;
@@ -1445,6 +1623,11 @@ footer {
 }
 
 .nav-link {
+  width: 100%;
+  background: none;
+  border: none;
+  text-align: left;
+  font-family: inherit;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -1469,7 +1652,7 @@ footer {
   line-height: 1.5;
 }
 
-/* 문의 폼 */
+/* Contact Form */
 .form-group {
   margin-bottom: 12px;
 }
@@ -1482,7 +1665,9 @@ footer {
   margin-bottom: 4px;
 }
 
-.form-input, .form-select, .form-textarea {
+.form-input,
+.form-select,
+.form-textarea {
   width: 100%;
   background: var(--bg-surface);
   border: 1px solid var(--border-input);
@@ -1498,32 +1683,53 @@ footer {
   min-height: 80px;
 }
 
+.contact-feedback {
+  padding: 10px;
+  border-radius: 4px;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.contact-feedback.error {
+  background: rgba(201, 58, 43, 0.2);
+  border: 1px solid var(--color-vermilion);
+  color: #fca297;
+}
+
+.contact-feedback.success {
+  background: rgba(197, 160, 89, 0.2);
+  border: 1px solid var(--color-gold);
+  color: #dfba73;
+}
+
 /* --------------------------------------------------------------------------
-   10. Responsive Media Queries (PC & 모바일 반응형) (요구사항 10)
+   10. Responsive Media Queries
    -------------------------------------------------------------------------- */
-/* 태블릿 (1024px 이하) */
 @media (max-width: 1024px) {
   .hero-inner {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
   }
+
   .hero-desc {
     text-align: left;
     max-width: 100%;
   }
+
   .filter-controls-row {
     grid-template-columns: 1fr 1fr;
   }
+
   .filter-group-date {
     grid-column: 1 / 2;
   }
+
   .filter-group-reset {
     grid-column: 2 / 3;
   }
 }
 
-/* 모바일 (768px 이하) */
 @media (max-width: 768px) {
   html {
     font-size: 14px;
@@ -1533,26 +1739,26 @@ footer {
     padding: 0 16px;
   }
 
-  /* 헤더 컴팩트 */
   .brand-logo-text {
     font-size: 1.1rem;
   }
+
   .brand-sub {
     display: none;
   }
 
-  /* 히어로 더 작게 */
   .hero-section {
     padding: 12px 0 10px;
   }
+
   .hero-title {
     font-size: 1.15rem;
   }
+
   .hero-desc {
-    display: none; /* 모바일에서는 히어로 설명 생략하여 본문 접근성 극대화 */
+    display: none;
   }
 
-  /* 검색창 & 필터 스택 */
   .jmusic-search-container {
     padding: 14px;
   }
@@ -1586,7 +1792,6 @@ footer {
     width: 100%;
   }
 
-  /* 메타 정렬 */
   .results-meta {
     flex-direction: column;
     align-items: flex-start;
@@ -1598,7 +1803,6 @@ footer {
     justify-content: flex-start;
   }
 
-  /* 카드 1열 */
   .gigs-grid {
     grid-template-columns: 1fr;
     gap: 16px;

@@ -1,79 +1,99 @@
 # 🌸 JMusicSpot
-### 日本のライブハウス＆音楽スポット総合検索 SPA
+### 日本のライブハウス＆音楽スポット総合検索 SPA (React + TypeScript + Vite)
 
 > **「日本の生きた音楽に出逢う、ライブハウス＆音楽スポット検索」**  
-> `JMusicSpot` は、渋谷・下北沢・新宿・高円寺・六本木・京都など、日本全国の主要ライブハウス、注目のライブ公演、アクセス情報、チケット状況を検索できる **Single Page Application (SPA)** です。
+> `JMusicSpot` は、渋谷・下北沢・新宿・高円寺・六本木・京都など、日本全国の主要ライブハウス、注目のライブ公演、アクセス情報、チケット状況を検索できる **React + TypeScript Single Page Application (SPA)** です。
 
 ---
 
-## 🎋 特徴＆最新UI機能 (最新仕様)
+## 🎋 特徴＆機能
 
 1. **🌐 グローバル11言語 (i18n) 完全対応＆国旗セレクター**
-   - ヘッダーの「📑 マイリスト」のすぐ隣に **国旗と現在の言語名を表示する言語セレクター** を配置
-   - ワンクリックでサイト全体（ヘッダー、検索フィルター、公演カード、マナーガイド、モーダル、フッター）が即座に切り替わります
-   - **対応言語（全11言語）**:
-     - 🇯🇵 日本語 (Japanese)
-     - 🇰🇷 한국어 (Korean)
-     - 🇺🇸 English (英語)
-     - 🇪🇸 Español (スペイン語)
-     - 🇨🇳 简体中文 (中国語)
-     - 🇹🇼 繁體中文 (台湾語)
-     - 🇵🇹 Português (ポルトガル語)
-     - 🇷🇺 Русский (ロシア語)
-     - 🇫🇷 Français (フランス語)
-     - 🇩🇪 Deutsch (ドイツ語)
-     - 🇮🇹 Italiano (イタリア語)
-   - 選択言語は `localStorage` に保持され、再訪問時も好みの言語をキープ
+   - `ja`, `ko`, `en`, `es`, `zh`, `zh-TW`, `pt`, `ru`, `fr`, `de`, `it` の11言語に対応
+   - `I18nContext` によりサイト全体が即座に切り替わり、選択言語は `localStorage` に永続化されます
 
-2. **静謐な和モダン（Wa-Modern）デザイン**
-   - 墨色（Sumi Ink）と和紙の陰影、朱色（Vermilion）と金箔（Antique Gold）の伝統アクセント
-   - 画面全体を優雅に漂い落ちる **桜の花びら（Sakura）キャンバスパーティクル** アニメーション
+2. **🧩 クリーンな状態管理とコンポーネント分離**
+   - **Context + `useReducer` / Custom Hooks** による責務分離:
+     - `I18nContext`: 多言語辞書・選択言語状態
+     - `SavedGigsContext`: マイリスト (`localStorage` 永続化・`Set` による高速判定)
+     - `GigsFilterContext`: `useReducer` による検索・エリア/ジャンル/日付フィルター・アクティブチップ・ソート状態管理
+     - `OverlayContext`: 詳細モーダル・About/Contactモーダル・マイリストドロワー・ナビドロワーの排他/ESCキー制御
+     - `useGeolocation`: Browser Geolocation API + 東京駅フォールバック
 
-3. **初回画面: 「おすすめ公演 (추천 공연)」表示**
-   - サイト来訪時の初期画面には、全件検索結果ではなく、今注目の **「おすすめ公演（Recommended）」** を厳選表示
-   - ユーザーがプルダウンや検索ワードを入力して「🔍 検索する」を押下（またはEnter）すると、該当の検索結果へと切り替わります
-
-4. **スマートソート＆現在地連動（距離計算）**
-   - **公演日順**: 日程の早い順でソート
-   - **チケット料金順**: 前売チケット代金が安い順でソート
-   - **距離順**: 各ライブハウスまでの直線距離が近い順でソート
-   - **「現在地を提供」ボタン**: Geolocation APIにより現在地を取得し、各ライブハウスまでの距離（km）を瞬時に算出してカードに表示
-
-5. **すっきり整頓されたフィルターレイアウト**
-   - **エリア・日程フィルターを上部に配置**: エリア（渋谷、下北沢、新宿、高円寺、六本木、関西）、音楽ジャンル、年・月・日プルダウン
-   - **エリアの下にキーワード検索バーを配置**: キーワード入力＋「🔍 検索する」ボタン
-   - **条件リセット**: ワンクリックで初期化しておすすめ公演表示に戻る
-
-6. **マイリスト（お気に入り保存）機能＆ハンバーガーメニュー**
-   - `localStorage` によるローカル保存で、リロード後も気になる公演リストを保持
-   - ☰ ハンバーガーメニューから ABOUT（サイトについて）、CONTACT（お問い合わせ）モーダルを展開可能
+3. **スマートソート＆現在地連動（距離計算）**
+   - 公演日順 / チケット料金順 / 距離順（Haversine 球面距離計算）
 
 ---
 
-## 📂 ディレクトリ構成（モジュール化）
+## 📂 ディレクトリ構成
 
-```
+```text
 jmusicspot/
-├── index.html          # UIレイアウト（言語セレクター・エリア下検索バー・ソート＆位置情報ボタン）
-├── README.md           # プロジェクト説明書
-├── css/
-│   └── style.css       # 和モダンテーマ・桜アニメーション・言語セレクター・ソートUI
-└── js/
-    ├── data.js         # 日本全国のライブハウス＆公演スケジュールデータベース（緯度経度・おすすめ属性付き）
-    ├── i18n.js         # 11言語対応の多言語辞書・設定ファイル
-    └── app.js          # SPA制御・多言語切り替え・桜キャンバス・位置情報計算・ソート制御
+├── index.html
+├── package.json
+├── tsconfig.json
+├── tsconfig.app.json
+├── tsconfig.node.json
+├── vite.config.ts
+└── src/
+    ├── main.tsx
+    ├── App.tsx
+    ├── styles/
+    │   └── global.css
+    ├── types/
+    │   ├── gig.ts
+    │   └── i18n.ts
+    ├── data/
+    │   ├── gigs.ts
+    │   └── i18n.ts
+    ├── utils/
+    │   ├── geo.ts
+    │   ├── gigFilter.ts
+    │   ├── storage.ts
+    │   └── time.ts
+    ├── hooks/
+    │   └── useGeolocation.ts
+    ├── context/
+    │   ├── GigsFilterContext.tsx
+    │   ├── I18nContext.tsx
+    │   ├── OverlayContext.tsx
+    │   └── SavedGigsContext.tsx
+    └── components/
+        ├── common/
+        │   └── ModalBackdrop.tsx
+        ├── gigs/
+        │   ├── GigCard.tsx
+        │   ├── GigsGrid.tsx
+        │   └── ResultsMetaBar.tsx
+        ├── guide/
+        │   └── GuideSection.tsx
+        ├── layout/
+        │   ├── Footer.tsx
+        │   ├── Header.tsx
+        │   ├── HeroSection.tsx
+        │   └── LanguageSelector.tsx
+        ├── overlays/
+        │   ├── AboutModal.tsx
+        │   ├── ContactModal.tsx
+        │   ├── GigDetailModal.tsx
+        │   ├── NavDrawer.tsx
+        │   └── SavedGigsDrawer.tsx
+        └── search/
+            ├── ActiveFilterChips.tsx
+            └── FilterPanel.tsx
 ```
 
 ---
 
-## 🚀 起動方法
+## 🚀 起動・ビルド方法
 
-### ブラウザで直接開く
 ```bash
-open /Users/choijoonyeol/.gemini/antigravity/scratch/jmusicspot/index.html
+npm install
+npm run dev
 ```
 
-### Finderでフォルダを開く
+型チェック & 本番ビルド:
 ```bash
-open /Users/choijoonyeol/.gemini/antigravity/scratch/jmusicspot
+npm run typecheck
+npm run build
 ```

@@ -2,6 +2,7 @@ import { useGigsFilter } from '../../context/GigsFilterContext';
 import { useI18n } from '../../context/I18nContext';
 import { useOverlay } from '../../context/OverlayContext';
 import { useSavedGigs } from '../../context/SavedGigsContext';
+import { useTheme } from '../../context/ThemeContext';
 import { LanguageSelector } from './LanguageSelector';
 
 export function Header() {
@@ -9,6 +10,7 @@ export function Header() {
   const { savedCount } = useSavedGigs();
   const { resetFilters } = useGigsFilter();
   const { openSavedDrawer, openNavDrawer } = useOverlay();
+  const { theme, toggleTheme } = useTheme();
 
   const handleGoHome = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -30,12 +32,27 @@ export function Header() {
         <div className="header-actions">
           <button
             type="button"
-            className="zen-btn"
+            className="zen-btn theme-toggle-btn"
+            title={t('themeToggleLabel')}
+            aria-label={t('themeToggleLabel')}
+            aria-pressed={theme === 'dark'}
+            onClick={toggleTheme}
+          >
+            <span aria-hidden="true">{theme === 'light' ? '🌙' : '☀️'}</span>
+            <span className="zen-btn-label">
+              {theme === 'light' ? t('themeDark') : t('themeLight')}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            className="zen-btn mylist-btn"
             title={t('myList')}
+            aria-label={`${t('myList')} (${savedCount})`}
             onClick={openSavedDrawer}
           >
             <span aria-hidden="true">📑</span>
-            <span>{t('myList')}</span>
+            <span className="zen-btn-label">{t('myList')}</span>
             <span className="saved-count-badge">{savedCount}</span>
           </button>
 

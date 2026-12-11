@@ -1,6 +1,8 @@
+import { useMemo } from 'react';
 import { useGigsFilter } from '../../context/GigsFilterContext';
 import { useI18n } from '../../context/I18nContext';
 import type { AreaCode, GenreFilter } from '../../types/gig';
+import { formatDateSlash, MAX_SEARCHABLE_PAST_DAYS } from '../../utils/date';
 import { ActiveFilterChips } from './ActiveFilterChips';
 
 export function FilterPanel() {
@@ -17,6 +19,21 @@ export function FilterPanel() {
     resetFilters,
   } = useGigsFilter();
 
+  const todayDisplay = useMemo(() => formatDateSlash(new Date()), []);
+
+  const dateLimitNotice = t('dateLimitNoticeTemplate')
+    .replace('{date}', todayDisplay)
+    .replace('{days}', String(MAX_SEARCHABLE_PAST_DAYS));
+
+  const dateErrorMessage =
+    filters.dateError === 'invalid_format'
+      ? t('dateInvalidFormat')
+      : filters.dateError === 'too_old'
+        ? t('dateTooOldErrorTemplate')
+            .replace('{date}', todayDisplay)
+            .replace('{days}', String(MAX_SEARCHABLE_PAST_DAYS))
+        : null;
+
   const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     submitSearch();
@@ -25,6 +42,13 @@ export function FilterPanel() {
   return (
     <section className="filter-section">
       <div className="container">
+        <div className="search-date-notice" role="note">
+          <span className="search-date-notice-icon" aria-hidden="true">
+            📢
+          </span>
+          <span className="search-date-notice-text">{dateLimitNotice}</span>
+        </div>
+
         <form
           className="filter-box jmusic-search-container"
           onSubmit={handleFormSubmit}
@@ -89,7 +113,7 @@ export function FilterPanel() {
             </button>
           </div>
 
-          {/* 2. Dropdowns & Date Picker */}
+          {/* 2. Dropdowns & Date Text Box */}
           <div className="filter-controls-row">
             <div className="filter-group">
               <label className="filter-label" htmlFor="areaSelect">
@@ -145,15 +169,20 @@ export function FilterPanel() {
               </label>
               <div className="date-input-wrap">
                 <input
-                  type="date"
+                  type="text"
                   id="dateInput"
-                  className="filter-input-date"
-                  min="2026-01-01"
-                  max="2027-12-31"
-                  value={filters.date}
+                  inputMode="numeric"
+                  maxLength={10}
+                  className={`filter-input-date ${
+                    dateErrorMessage ? 'is-error' : ''
+                  }`}
+                  placeholder={t('datePlaceholder')}
+                  aria-label={t('dateLabel')}
+                  aria-invalid={Boolean(dateErrorMessage)}
+                  value={filters.dateInput}
                   onChange={(e) => setDate(e.target.value)}
                 />
-                {filters.date !== '' ? (
+                {filters.dateInput !== '' ? (
                   <button
                     type="button"
                     className="btn-clear-date"
@@ -164,10 +193,18 @@ export function FilterPanel() {
                   </button>
                 ) : null}
               </div>
+              {dateErrorMessage ? (
+                <p className="date-input-error" role="alert">
+                  {dateErrorMessage}
+                </p>
+              ) : null}
             </div>
 
             <div className="filter-group filter-group-reset">
-              <span className="filter-label filter-label-empty" aria-hidden="true">
+              <span
+                className="filter-label filter-label-empty"
+                aria-hidden="true"
+              >
                 &nbsp;
               </span>
               <button

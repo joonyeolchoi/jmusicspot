@@ -47,7 +47,7 @@ export function LanguageSelector() {
         }}
       >
         <span>{currentLanguage.flag}</span>
-        <span>{currentLanguage.name}</span>
+        <span className="lang-name-text">{currentLanguage.name}</span>
         <span className="lang-caret">▾</span>
       </button>
 

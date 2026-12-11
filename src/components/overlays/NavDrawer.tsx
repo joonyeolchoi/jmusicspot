@@ -1,12 +1,14 @@
 import { useGigsFilter } from '../../context/GigsFilterContext';
 import { useI18n } from '../../context/I18nContext';
 import { useOverlay } from '../../context/OverlayContext';
+import { useTheme } from '../../context/ThemeContext';
 
 export function NavDrawer() {
   const { t } = useI18n();
   const { resetFilters } = useGigsFilter();
   const { isNavDrawerOpen, closeNavDrawer, openAbout, openContact } =
     useOverlay();
+  const { theme, toggleTheme } = useTheme();
 
   const handleGoHome = () => {
     closeNavDrawer();
@@ -59,6 +61,15 @@ export function NavDrawer() {
             <button type="button" className="nav-link" onClick={openContact}>
               <span aria-hidden="true">✉️</span>
               <span>{t('navContact')}</span>
+            </button>
+          </li>
+          <li className="nav-item">
+            <button type="button" className="nav-link" onClick={toggleTheme}>
+              <span aria-hidden="true">{theme === 'light' ? '🌙' : '☀️'}</span>
+              <span>
+                {t('themeToggleLabel')}:{' '}
+                {theme === 'light' ? t('themeDark') : t('themeLight')}
+              </span>
             </button>
           </li>
         </ul>

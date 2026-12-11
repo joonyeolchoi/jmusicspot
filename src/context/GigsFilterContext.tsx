@@ -19,6 +19,12 @@ import type {
   LocationStatus,
   SortOption,
 } from '../types/gig';
+import {
+  formatIsoToSlash,
+  isDateBeforePastLimit,
+  MAX_SEARCHABLE_PAST_DAYS,
+  parseFlexibleDateInput,
+} from '../utils/date';
 import { selectAndSortGigs } from '../utils/gigFilter';
 import { useI18n } from './I18nContext';
 
@@ -26,6 +32,8 @@ const INITIAL_FILTER_STATE: FilterState = {
   area: 'all',
   genre: 'all',
   date: '',
+  dateInput: '',
+  dateError: null,
   keywordInput: '',
   appliedKeyword: '',
   sort: 'date',
@@ -44,16 +52,45 @@ type FilterAction =
   | { type: 'REMOVE_CHIP'; payload: FilterChipType }
   | { type: 'RESET_FILTERS' };
 
+function resolveDateState(
+  rawInput: string,
+  strictInvalid: boolean,
+): Pick<FilterState, 'date' | 'dateError'> {
+  const parsed = parseFlexibleDateInput(rawInput);
+
+  if (parsed.status === 'empty') {
+    return { date: '', dateError: null };
+  }
+
+  if (parsed.status === 'invalid') {
+    const shouldShowError = strictInvalid || rawInput.trim().length >= 10;
+    return {
+      date: '',
+      dateError: shouldShowError ? 'invalid_format' : null,
+    };
+  }
+
+  const isoDate = parsed.isoDate!;
+  if (isDateBeforePastLimit(isoDate, new Date(), MAX_SEARCHABLE_PAST_DAYS)) {
+    return { date: isoDate, dateError: 'too_old' };
+  }
+
+  return { date: isoDate, dateError: null };
+}
+
 function filterReducer(state: FilterState, action: FilterAction): FilterState {
   switch (action.type) {
     case 'SET_KEYWORD_INPUT':
       return { ...state, keywordInput: action.payload };
-    case 'SUBMIT_SEARCH':
+    case 'SUBMIT_SEARCH': {
+      const dateResolution = resolveDateState(state.dateInput, true);
       return {
         ...state,
+        ...dateResolution,
         appliedKeyword: state.keywordInput.trim(),
         isSearchExecuted: true,
       };
+    }
     case 'CLEAR_KEYWORD':
       return {
         ...state,
@@ -75,17 +112,26 @@ function filterReducer(state: FilterState, action: FilterAction): FilterState {
         appliedKeyword: state.keywordInput.trim(),
         isSearchExecuted: true,
       };
-    case 'SET_DATE':
+    case 'SET_DATE': {
+      const dateResolution = resolveDateState(action.payload, false);
+      const shouldExecute =
+        dateResolution.date !== '' ||
+        dateResolution.dateError !== null ||
+        action.payload.trim() === '';
       return {
         ...state,
-        date: action.payload,
+        dateInput: action.payload,
+        ...dateResolution,
         appliedKeyword: state.keywordInput.trim(),
-        isSearchExecuted: true,
+        isSearchExecuted: shouldExecute ? true : state.isSearchExecuted,
       };
+    }
     case 'CLEAR_DATE':
       return {
         ...state,
         date: '',
+        dateInput: '',
+        dateError: null,
         isSearchExecuted: true,
       };
     case 'SET_SORT':
@@ -104,7 +150,13 @@ function filterReducer(state: FilterState, action: FilterAction): FilterState {
         case 'genre':
           return { ...state, genre: 'all', isSearchExecuted: true };
         case 'date':
-          return { ...state, date: '', isSearchExecuted: true };
+          return {
+            ...state,
+            date: '',
+            dateInput: '',
+            dateError: null,
+            isSearchExecuted: true,
+          };
       }
       return state;
     case 'RESET_FILTERS':
@@ -114,7 +166,10 @@ function filterReducer(state: FilterState, action: FilterAction): FilterState {
   }
 }
 
-const AREA_TRANSLATION_KEY: Record<Exclude<AreaCode, 'all'>, 'shibuya' | 'shimokitazawa' | 'shinjuku' | 'koenji' | 'roppongi' | 'kansai'> = {
+const AREA_TRANSLATION_KEY: Record<
+  Exclude<AreaCode, 'all'>,
+  'shibuya' | 'shimokitazawa' | 'shinjuku' | 'koenji' | 'roppongi' | 'kansai'
+> = {
   shibuya: 'shibuya',
   shimokitazawa: 'shimokitazawa',
   shinjuku: 'shinjuku',
@@ -165,6 +220,7 @@ export function GigsFilterProvider({ children }: { children: ReactNode }) {
           area: 'all',
           genre: 'all',
           date: '',
+          dateError: null,
           appliedKeyword: '',
           sort: filters.sort,
         },
@@ -200,16 +256,23 @@ export function GigsFilterProvider({ children }: { children: ReactNode }) {
       });
     }
 
-    if (filters.date !== '') {
+    if (filters.date !== '' && filters.dateError === null) {
       chips.push({
         type: 'date',
-        label: filters.date,
+        label: formatIsoToSlash(filters.date),
         icon: '📅',
       });
     }
 
     return chips;
-  }, [filters.appliedKeyword, filters.area, filters.genre, filters.date, t]);
+  }, [
+    filters.appliedKeyword,
+    filters.area,
+    filters.genre,
+    filters.date,
+    filters.dateError,
+    t,
+  ]);
 
   const setKeywordInput = useCallback((value: string) => {
     dispatch({ type: 'SET_KEYWORD_INPUT', payload: value });

@@ -15,10 +15,20 @@ export function selectAndSortGigs(
   gigs: readonly Gig[],
   filters: Pick<
     FilterState,
-    'isSearchExecuted' | 'area' | 'genre' | 'date' | 'appliedKeyword' | 'sort'
+    | 'isSearchExecuted'
+    | 'area'
+    | 'genre'
+    | 'date'
+    | 'dateError'
+    | 'appliedKeyword'
+    | 'sort'
   >,
   userCoords: Coordinates | null,
 ): GigWithDistance[] {
+  if (filters.isSearchExecuted && filters.dateError !== null) {
+    return [];
+  }
+
   const keyword = filters.appliedKeyword.trim().toLowerCase();
   const genreQuery = filters.genre.toLowerCase();
 

@@ -35,6 +35,13 @@ export interface TranslationDictionary {
   areaLabel: string;
   genreLabel: string;
   dateLabel: string;
+  datePlaceholder: string;
+  dateLimitNoticeTemplate: string;
+  dateInvalidFormat: string;
+  dateTooOldErrorTemplate: string;
+  themeLight: string;
+  themeDark: string;
+  themeToggleLabel: string;
   yearLabel: string;
   monthLabel: string;
   dayLabel: string;

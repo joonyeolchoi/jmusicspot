@@ -1,3 +1,5 @@
+import type { DateErrorType } from '../utils/date';
+
 export type AreaCode =
   | 'all'
   | 'shibuya'
@@ -73,6 +75,8 @@ export interface FilterState {
   area: AreaCode;
   genre: GenreFilter;
   date: string;
+  dateInput: string;
+  dateError: DateErrorType | null;
   keywordInput: string;
   appliedKeyword: string;
   sort: SortOption;

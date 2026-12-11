@@ -14,6 +14,7 @@ import { GigsFilterProvider } from './context/GigsFilterContext';
 import { I18nProvider } from './context/I18nContext';
 import { OverlayProvider } from './context/OverlayContext';
 import { SavedGigsProvider } from './context/SavedGigsContext';
+import { ThemeProvider } from './context/ThemeContext';
 
 function AppShell() {
   return (
@@ -42,15 +43,17 @@ function AppShell() {
 
 export function App() {
   return (
-    <I18nProvider>
-      <SavedGigsProvider>
-        <GigsFilterProvider>
-          <OverlayProvider>
-            <AppShell />
-          </OverlayProvider>
-        </GigsFilterProvider>
-      </SavedGigsProvider>
-    </I18nProvider>
+    <ThemeProvider>
+      <I18nProvider>
+        <SavedGigsProvider>
+          <GigsFilterProvider>
+            <OverlayProvider>
+              <AppShell />
+            </OverlayProvider>
+          </GigsFilterProvider>
+        </SavedGigsProvider>
+      </I18nProvider>
+    </ThemeProvider>
   );
 }
 

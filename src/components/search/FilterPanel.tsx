@@ -57,19 +57,18 @@ export function FilterPanel() {
     };
   }, [isCalendarOpen]);
 
-  const { startSlash, endSlash } = useMemo(() => getSearchableDateRange(), []);
+  const { startSlash } = useMemo(() => getSearchableDateRange(), []);
 
-  const dateLimitNotice = t('dateLimitNoticeTemplate')
-    .replace('{start}', startSlash)
-    .replace('{end}', endSlash);
+  const dateLimitNotice = t('dateLimitNoticeTemplate').replace(
+    '{start}',
+    startSlash,
+  );
 
   const dateErrorMessage =
     filters.dateError === 'invalid_format'
       ? t('dateInvalidFormat')
       : filters.dateError === 'too_old'
-        ? t('dateTooOldErrorTemplate')
-            .replace('{start}', startSlash)
-            .replace('{end}', endSlash)
+        ? t('dateTooOldErrorTemplate').replace('{start}', startSlash)
         : null;
 
   const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {

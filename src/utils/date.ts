@@ -1,4 +1,4 @@
-export const MAX_SEARCHABLE_PAST_DAYS = 90;
+export const MAX_SEARCHABLE_PAST_DAYS = 60;
 
 export type DateErrorType = 'invalid_format' | 'too_old';
 
@@ -161,13 +161,7 @@ export function isDateBeforePastLimit(
     Number(match[2]) - 1,
     Number(match[3]),
   );
-  const { startDate, endDate } = getSearchableDateRange(
-    referenceDate,
-    maxPastDays,
-  );
+  const { startDate } = getSearchableDateRange(referenceDate, maxPastDays);
 
-  return (
-    target.getTime() < startDate.getTime() ||
-    target.getTime() > endDate.getTime()
-  );
+  return target.getTime() < startDate.getTime();
 }

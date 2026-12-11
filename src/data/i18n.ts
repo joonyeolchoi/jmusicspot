@@ -5,17 +5,17 @@ import type {
 } from '../types/i18n';
 
 export const I18N_LANGUAGES: readonly LanguageOption[] = [
-  { code: 'ja', name: '日本語', flag: '🇯🇵' },
-  { code: 'ko', name: '한국어', flag: '🇰🇷' },
-  { code: 'en', name: 'English', flag: '🇺🇸' },
-  { code: 'es', name: 'Español', flag: '🇪🇸' },
-  { code: 'zh', name: '简体中文', flag: '🇨🇳' },
-  { code: 'zh-TW', name: '繁體中文', flag: '🇹🇼' },
-  { code: 'pt', name: 'Português', flag: '🇵🇹' },
-  { code: 'ru', name: 'Русский', flag: '🇷🇺' },
-  { code: 'fr', name: 'Français', flag: '🇫🇷' },
-  { code: 'de', name: 'Deutsch', flag: '🇩🇪' },
-  { code: 'it', name: 'Italiano', flag: '🇮🇹' },
+  { code: 'ja', shortCode: 'JP', name: '日本語', flag: '🇯🇵' },
+  { code: 'ko', shortCode: 'KR', name: '한국어', flag: '🇰🇷' },
+  { code: 'en', shortCode: 'EN', name: 'English', flag: '🇺🇸' },
+  { code: 'es', shortCode: 'ES', name: 'Español', flag: '🇪🇸' },
+  { code: 'zh', shortCode: 'CN', name: '简体中文', flag: '🇨🇳' },
+  { code: 'zh-TW', shortCode: 'TW', name: '繁體中文', flag: '🇹🇼' },
+  { code: 'pt', shortCode: 'PT', name: 'Português', flag: '🇵🇹' },
+  { code: 'ru', shortCode: 'RU', name: 'Русский', flag: '🇷🇺' },
+  { code: 'fr', shortCode: 'FR', name: 'Français', flag: '🇫🇷' },
+  { code: 'de', shortCode: 'DE', name: 'Deutsch', flag: '🇩🇪' },
+  { code: 'it', shortCode: 'IT', name: 'Italiano', flag: '🇮🇹' },
 ];
 
 export const I18N_DICT: Record<LanguageCode, TranslationDictionary> = {

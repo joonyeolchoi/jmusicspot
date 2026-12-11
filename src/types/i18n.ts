@@ -13,6 +13,7 @@ export type LanguageCode =
 
 export interface LanguageOption {
   code: LanguageCode;
+  shortCode: string;
   name: string;
   flag: string;
 }

@@ -391,7 +391,7 @@ header {
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
-  width: 175px;
+  width: 116px;
   max-width: calc(100vw - 24px);
   max-height: 380px;
   overflow-y: auto;
@@ -405,6 +405,12 @@ header {
   visibility: hidden;
   transform: translateY(-6px);
   transition: all 0.2s ease;
+}
+
+.lang-code-text,
+.lang-option-code {
+  font-weight: 600;
+  letter-spacing: 0.4px;
 }
 
 .lang-dropdown.open {
@@ -674,7 +680,7 @@ header {
 
 .filter-controls-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr) auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   align-items: flex-start;
 }
@@ -684,6 +690,10 @@ header {
   flex-direction: column;
   gap: 6px;
   min-width: 0;
+}
+
+.filter-group-date {
+  position: relative;
 }
 
 .filter-label {
@@ -756,7 +766,7 @@ header {
   color: var(--text-primary);
   border: 1px solid var(--border-input);
   border-radius: var(--radius-sm);
-  padding: 8px 34px 8px 12px;
+  padding: 8px 64px 8px 12px;
   font-size: 0.88rem;
   font-weight: 500;
   font-family: inherit;
@@ -793,7 +803,7 @@ header {
 
 .btn-clear-date {
   position: absolute;
-  right: 8px;
+  right: 34px;
   background: none;
   border: none;
   color: var(--text-muted);
@@ -811,6 +821,195 @@ header {
   background: var(--bg-hover-subtle);
 }
 
+.btn-open-calendar {
+  position: absolute;
+  right: 6px;
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  cursor: pointer;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-open-calendar:hover {
+  color: var(--text-primary);
+  background: var(--bg-hover-subtle);
+}
+
+/* Custom Calendar Popover */
+.calendar-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: min(296px, calc(100vw - 32px));
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-card-hover);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-modal);
+  padding: 12px;
+  z-index: 120;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.calendar-month-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.3px;
+}
+
+.calendar-nav-btn {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--border-input);
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.calendar-nav-btn:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--border-card-hover);
+}
+
+.calendar-weekdays,
+.calendar-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.calendar-weekdays {
+  margin-bottom: 4px;
+}
+
+.calendar-weekday {
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: 3px 0;
+}
+
+.calendar-day-empty {
+  height: 34px;
+}
+
+.calendar-day-btn {
+  position: relative;
+  height: 34px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.calendar-day-btn:hover:not(:disabled) {
+  background: var(--bg-surface-hover);
+  border-color: var(--border-card);
+}
+
+.calendar-day-btn.is-today {
+  border-color: var(--accent-gold);
+  color: var(--accent-gold-light);
+  font-weight: 700;
+}
+
+.calendar-day-btn.is-selected {
+  background: var(--accent-vermilion);
+  border-color: var(--accent-vermilion);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.calendar-day-btn:disabled {
+  color: var(--text-placeholder);
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.calendar-gig-dot {
+  position: absolute;
+  bottom: 3px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-vermilion);
+}
+
+.calendar-day-btn.is-selected .calendar-gig-dot {
+  background: #ffffff;
+}
+
+.calendar-footer {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: center;
+}
+
+.calendar-today-btn {
+  width: 100%;
+  padding: 6px 10px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.calendar-today-btn:hover {
+  background: var(--bg-surface-hover);
+  color: var(--text-primary);
+}
+
+/* Search Block Bottom Action Stack: Reset directly above Search */
+.search-actions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding-top: 4px;
+}
+
+.search-actions-stack .btn-filter-reset,
+.search-actions-stack .search-submit-btn {
+  width: 100%;
+}
+
 .btn-filter-reset {
   height: 39px;
   padding: 0 14px;
@@ -818,8 +1017,8 @@ header {
   border: 1px solid var(--border-input);
   color: var(--text-muted);
   border-radius: var(--radius-sm);
-  font-size: 0.82rem;
-  font-weight: 500;
+  font-size: 0.84rem;
+  font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
   transition: all 0.2s ease;
@@ -1939,11 +2138,7 @@ footer {
   }
 
   .filter-group-date {
-    grid-column: 1 / 2;
-  }
-
-  .filter-group-reset {
-    grid-column: 2 / 3;
+    grid-column: 1 / -1;
   }
 
   .gigs-grid {
@@ -2062,17 +2257,14 @@ footer {
     gap: 10px;
   }
 
-  .filter-group-date,
-  .filter-group-reset {
+  .filter-group-date {
     grid-column: auto;
   }
 
-  .filter-label-empty {
-    display: none;
-  }
-
-  .btn-filter-reset {
+  .calendar-popover {
     width: 100%;
+    left: 0;
+    right: 0;
   }
 
   .search-date-notice {
@@ -2094,10 +2286,6 @@ footer {
 
   .brand-logo-text {
     font-size: 1rem;
-  }
-
-  .lang-name-text {
-    display: none;
   }
 
   .card-priority-venue {

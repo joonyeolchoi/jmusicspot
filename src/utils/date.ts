@@ -19,6 +19,53 @@ export function formatIsoToSlash(isoDate: string): string {
   return isoDate.replace(/-/g, '/');
 }
 
+/**
+ * Automatically inserts slashes as the user types or pastes digits without slashes
+ * (e.g. "20221011" -> "2022/10/11"), while allowing manual slashes and Backspace.
+ */
+export function formatDateAutoSlash(nextRaw: string, prevRaw: string): string {
+  const normalized = nextRaw
+    .replace(/[-.]/g, '/')
+    .replace(/[^\d/]/g, '')
+    .replace(/\/{2,}/g, '/');
+
+  if (nextRaw.length < prevRaw.length) {
+    return normalized.slice(0, 10);
+  }
+
+  const parts = normalized.split('/');
+
+  if (parts.length === 1) {
+    const digits = parts[0].slice(0, 8);
+    if (digits.length <= 4) {
+      return normalized.endsWith('/') && digits.length === 4
+        ? `${digits}/`
+        : digits;
+    }
+    if (digits.length <= 6) {
+      return `${digits.slice(0, 4)}/${digits.slice(4)}`;
+    }
+    return `${digits.slice(0, 4)}/${digits.slice(4, 6)}/${digits.slice(6, 8)}`;
+  }
+
+  if (parts.length === 2) {
+    const year = parts[0].slice(0, 4);
+    const rest = parts[1].slice(0, 4);
+    if (normalized.endsWith('/') && rest.length >= 1 && rest.length <= 2) {
+      return `${year}/${rest}/`;
+    }
+    if (rest.length > 2) {
+      return `${year}/${rest.slice(0, 2)}/${rest.slice(2, 4)}`;
+    }
+    return `${year}/${rest}`;
+  }
+
+  const year = parts[0].slice(0, 4);
+  const month = parts[1].slice(0, 2);
+  const day = parts[2].slice(0, 2);
+  return `${year}/${month}/${day}`;
+}
+
 function isValidCalendarDate(year: number, month: number, day: number): boolean {
   if (year < 1900 || year > 2100) return false;
   if (month < 1 || month > 12) return false;

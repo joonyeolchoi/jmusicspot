@@ -40,14 +40,15 @@ export function LanguageSelector() {
         className="zen-btn lang-btn"
         aria-haspopup="true"
         aria-expanded={isOpen}
-        title="Language / 言語 / 언어"
+        aria-label={`${currentLanguage.shortCode} (${currentLanguage.name})`}
+        title={currentLanguage.shortCode}
         onClick={(e) => {
           e.stopPropagation();
           setIsOpen((prev) => !prev);
         }}
       >
-        <span>{currentLanguage.flag}</span>
-        <span className="lang-name-text">{currentLanguage.name}</span>
+        <span aria-hidden="true">{currentLanguage.flag}</span>
+        <span className="lang-code-text">{currentLanguage.shortCode}</span>
         <span className="lang-caret">▾</span>
       </button>
 
@@ -57,14 +58,17 @@ export function LanguageSelector() {
             key={option.code}
             type="button"
             role="menuitem"
+            aria-label={option.name}
             className={`lang-option ${option.code === lang ? 'active' : ''}`}
             onClick={() => {
               setLanguage(option.code);
               setIsOpen(false);
             }}
           >
-            <span className="lang-flag">{option.flag}</span>
-            <span>{option.name}</span>
+            <span className="lang-flag" aria-hidden="true">
+              {option.flag}
+            </span>
+            <span className="lang-option-code">{option.shortCode}</span>
           </button>
         ))}
       </div>

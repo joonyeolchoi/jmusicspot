@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useGigsFilter } from '../../context/GigsFilterContext';
 import { useI18n } from '../../context/I18nContext';
-import type { AreaCode, GenreFilter } from '../../types/gig';
+import type { GenreFilter } from '../../types/gig';
 import {
   formatDateAutoSlash,
   formatDateSlash,
@@ -14,10 +14,15 @@ export function FilterPanel() {
   const { t } = useI18n();
   const {
     filters,
+    prefectureOptions,
+    cityWardOptions,
+    neighborhoodOptions,
     setKeywordInput,
     submitSearch,
     clearKeyword,
-    setArea,
+    setPrefecture,
+    setCityWard,
+    setNeighborhood,
     setGenre,
     setDate,
     clearDate,
@@ -137,31 +142,75 @@ export function FilterPanel() {
             </div>
           </div>
 
-          {/* 2. Dropdowns & Date Picker + Direct Input */}
-          <div className="filter-controls-row">
-            <div className="filter-group">
-              <label className="filter-label" htmlFor="areaSelect">
-                <span className="filter-label-icon" aria-hidden="true">
-                  📍
-                </span>
-                <span>{t('areaLabel')}</span>
-              </label>
-              <select
-                id="areaSelect"
-                className="filter-select"
-                value={filters.area}
-                onChange={(e) => setArea(e.target.value as AreaCode)}
-              >
-                <option value="all">{t('allAreas')}</option>
-                <option value="shibuya">{t('shibuya')}</option>
-                <option value="shimokitazawa">{t('shimokitazawa')}</option>
-                <option value="shinjuku">{t('shinjuku')}</option>
-                <option value="koenji">{t('koenji')}</option>
-                <option value="roppongi">{t('roppongi')}</option>
-                <option value="kansai">{t('kansai')}</option>
-              </select>
+          {/* 2. 3-Level Region Cascade + Genre & Date */}
+          <div className="filter-region-section">
+            <div className="filter-label">
+              <span className="filter-label-icon" aria-hidden="true">
+                📍
+              </span>
+              <span>{t('areaLabel')}</span>
             </div>
+            <div className="region-cascade-row">
+              <div className="region-select-col">
+                <label className="region-sub-label" htmlFor="prefectureSelect">
+                  {t('prefectureLabel')}
+                </label>
+                <select
+                  id="prefectureSelect"
+                  className="filter-select"
+                  value={filters.prefecture}
+                  onChange={(e) => setPrefecture(e.target.value)}
+                >
+                  <option value="all">{t('allOption')}</option>
+                  {prefectureOptions.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
+              <div className="region-select-col">
+                <label className="region-sub-label" htmlFor="cityWardSelect">
+                  {t('cityWardLabel')}
+                </label>
+                <select
+                  id="cityWardSelect"
+                  className="filter-select"
+                  value={filters.cityWard}
+                  onChange={(e) => setCityWard(e.target.value)}
+                >
+                  <option value="all">{t('allOption')}</option>
+                  {cityWardOptions.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="region-select-col">
+                <label className="region-sub-label" htmlFor="neighborhoodSelect">
+                  {t('neighborhoodLabel')}
+                </label>
+                <select
+                  id="neighborhoodSelect"
+                  className="filter-select"
+                  value={filters.neighborhood}
+                  onChange={(e) => setNeighborhood(e.target.value)}
+                >
+                  <option value="all">{t('allOption')}</option>
+                  {neighborhoodOptions.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div className="filter-controls-row filter-controls-two-col">
             <div className="filter-group">
               <label className="filter-label" htmlFor="genreSelect">
                 <span className="filter-label-icon" aria-hidden="true">

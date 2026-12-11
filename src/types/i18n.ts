@@ -34,6 +34,10 @@ export interface TranslationDictionary {
   heroTitleSuffix: string;
   heroDesc: string;
   areaLabel: string;
+  prefectureLabel: string;
+  cityWardLabel: string;
+  neighborhoodLabel: string;
+  allOption: string;
   genreLabel: string;
   dateLabel: string;
   datePlaceholder: string;

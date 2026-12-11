@@ -16,7 +16,9 @@ export function selectAndSortGigs(
   filters: Pick<
     FilterState,
     | 'isSearchExecuted'
-    | 'area'
+    | 'prefecture'
+    | 'cityWard'
+    | 'neighborhood'
     | 'genre'
     | 'date'
     | 'dateError'
@@ -34,7 +36,21 @@ export function selectAndSortGigs(
 
   const filtered = filters.isSearchExecuted
     ? gigs.filter((item) => {
-        if (filters.area !== 'all' && item.area !== filters.area) return false;
+        if (
+          filters.prefecture !== 'all' &&
+          item.prefecture !== filters.prefecture
+        ) {
+          return false;
+        }
+        if (filters.cityWard !== 'all' && item.cityWard !== filters.cityWard) {
+          return false;
+        }
+        if (
+          filters.neighborhood !== 'all' &&
+          item.neighborhood !== filters.neighborhood
+        ) {
+          return false;
+        }
         if (
           filters.genre !== 'all' &&
           !item.genre.toLowerCase().includes(genreQuery)

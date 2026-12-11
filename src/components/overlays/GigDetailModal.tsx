@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useGigsFilter } from '../../context/GigsFilterContext';
 import { useI18n } from '../../context/I18nContext';
 import { useOverlay } from '../../context/OverlayContext';
@@ -11,6 +11,7 @@ export function GigDetailModal() {
   const { allGigsWithDistance } = useGigsFilter();
   const { activeModal, closeModal } = useOverlay();
   const { isSaved, toggleSave } = useSavedGigs();
+  const [failedPosterKey, setFailedPosterKey] = useState<string | null>(null);
 
   const gigId = activeModal?.type === 'detail' ? activeModal.gigId : null;
   const gig = useMemo(
@@ -33,6 +34,16 @@ export function GigDetailModal() {
         `${gig.address} ${gig.venue}`,
       )}`
     : '#';
+
+  const posterKey = gig?.poster ? `${gig.id}:${gig.poster}` : null;
+  const showPoster = Boolean(gig?.poster) && posterKey !== failedPosterKey;
+
+  const statusText =
+    gig?.status === 'soldout'
+      ? t('statusSoldout')
+      : gig?.status === 'few'
+        ? t('statusFew')
+        : t('statusAvailable');
 
   return (
     <ModalBackdrop
@@ -74,6 +85,18 @@ export function GigDetailModal() {
           </div>
 
           <div className="modal-body">
+            {showPoster && gig.poster ? (
+              <div className="modal-poster-wrap">
+                <img
+                  src={gig.poster}
+                  alt={gig.title}
+                  className="modal-poster-img"
+                  onError={() => setFailedPosterKey(posterKey)}
+                />
+                <span className="card-poster-genre">{gig.genre}</span>
+              </div>
+            ) : null}
+
             <div className="info-panel">
               <div className="info-panel-title">👥 {t('cardArtist')}</div>
               <div className="info-panel-artists">{gig.artists.join(' / ')}</div>
@@ -83,7 +106,7 @@ export function GigDetailModal() {
               <div className="info-panel-title">🎫 {t('cardTicket')}</div>
               <div className="info-panel-price">
                 {t('cardAdv')} {gig.advPrice} / {t('cardDoor')} {gig.doorPrice}{' '}
-                [{gig.statusText}]
+                [{statusText}]
               </div>
             </div>
 

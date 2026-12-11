@@ -36,6 +36,9 @@ export interface Gig {
   day: string;
   area: VenueArea;
   areaName: string;
+  prefecture: string;
+  cityWard: string;
+  neighborhood?: string;
   venue: string;
   title: string;
   poster?: string;
@@ -72,7 +75,9 @@ export interface ActiveFilterChip {
 }
 
 export interface FilterState {
-  area: AreaCode;
+  prefecture: string;
+  cityWard: string;
+  neighborhood: string;
   genre: GenreFilter;
   date: string;
   dateInput: string;

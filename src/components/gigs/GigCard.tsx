@@ -1,4 +1,4 @@
-import { memo, useState } from 'react';
+import { memo } from 'react';
 import { useI18n } from '../../context/I18nContext';
 import type { GigWithDistance } from '../../types/gig';
 import { formatDistanceKm } from '../../utils/geo';
@@ -18,9 +18,6 @@ export const GigCard = memo(function GigCard({
   onToggleSave,
 }: GigCardProps) {
   const { t } = useI18n();
-  const [posterFailed, setPosterFailed] = useState(false);
-
-  const hasPoster = Boolean(gig.poster) && !posterFailed;
   const estimatedEnd = getEstimatedEndTime(gig.startTime);
 
   const statusBadge =
@@ -32,23 +29,14 @@ export const GigCard = memo(function GigCard({
       <span className="card-status-badge few">
         {t('statusFew') || gig.statusText}
       </span>
-    ) : null;
+    ) : (
+      <span className="card-status-badge available">
+        {t('statusAvailable') || gig.statusText}
+      </span>
+    );
 
   return (
-    <article className={`wa-card ${hasPoster ? 'has-poster' : 'no-poster'}`}>
-      {hasPoster && gig.poster ? (
-        <div className="card-poster-wrap">
-          <img
-            src={gig.poster}
-            alt={gig.title}
-            className="card-poster-img"
-            loading="lazy"
-            onError={() => setPosterFailed(true)}
-          />
-          <span className="card-poster-genre">{gig.genre}</span>
-        </div>
-      ) : null}
-
+    <article className="wa-card compact-card">
       <div className="card-inner">
         {/* 1. Date & Status Badges */}
         <div className="card-priority-date">
@@ -75,7 +63,11 @@ export const GigCard = memo(function GigCard({
         </div>
 
         {/* 2. Title */}
-        <h3 className="card-priority-title" title={gig.title}>
+        <h3
+          className="card-priority-title card-priority-title-clickable"
+          title={gig.title}
+          onClick={() => onOpenDetail(gig.id)}
+        >
           {gig.title}
         </h3>
 
@@ -94,7 +86,7 @@ export const GigCard = memo(function GigCard({
           </div>
         </div>
 
-        {/* 4. Venue & Area */}
+        {/* 4. Venue, Area & Genre */}
         <div className="card-priority-venue">
           <div className="venue-main">
             <span className="venue-icon" aria-hidden="true">
@@ -104,9 +96,7 @@ export const GigCard = memo(function GigCard({
           </div>
           <div className="venue-sub">
             <span className="venue-area-pill">{gig.areaName}</span>
-            {!hasPoster ? (
-              <span className="venue-genre-pill">{gig.genre}</span>
-            ) : null}
+            <span className="venue-genre-pill">{gig.genre}</span>
           </div>
         </div>
 

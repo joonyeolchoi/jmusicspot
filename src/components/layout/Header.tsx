@@ -9,11 +9,12 @@ export function Header() {
   const { t } = useI18n();
   const { savedCount } = useSavedGigs();
   const { resetFilters } = useGigsFilter();
-  const { openSavedDrawer, openNavDrawer } = useOverlay();
+  const { openHome, openSavedDrawer, openNavDrawer } = useOverlay();
   const { theme, toggleTheme } = useTheme();
 
   const handleGoHome = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
+    openHome();
     resetFilters();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };

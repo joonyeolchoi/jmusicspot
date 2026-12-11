@@ -108,8 +108,10 @@ export interface TranslationDictionary {
   drawerEmpty: string;
   drawerDelete: string;
   navHome: string;
+  navGuide: string;
   navAbout: string;
   navContact: string;
+  backToHome: string;
   footerText: string;
   footerSub: string;
   guides: readonly GuideItem[];

@@ -12,23 +12,32 @@ import { SavedGigsDrawer } from './components/overlays/SavedGigsDrawer';
 import { FilterPanel } from './components/search/FilterPanel';
 import { GigsFilterProvider } from './context/GigsFilterContext';
 import { I18nProvider } from './context/I18nContext';
-import { OverlayProvider } from './context/OverlayContext';
+import { OverlayProvider, useOverlay } from './context/OverlayContext';
 import { SavedGigsProvider } from './context/SavedGigsContext';
 import { ThemeProvider } from './context/ThemeContext';
 
 function AppShell() {
+  const { activeView } = useOverlay();
+
   return (
     <div id="top">
       <Header />
-      <HeroSection />
-      <FilterPanel />
+      {activeView === 'guide' ? (
+        <main className="guide-page-main">
+          <GuideSection />
+        </main>
+      ) : (
+        <>
+          <HeroSection />
+          <FilterPanel />
 
-      <main className="container main-content" id="mainSection">
-        <ResultsMetaBar />
-        <GigsGrid />
-      </main>
+          <main className="container main-content" id="mainSection">
+            <ResultsMetaBar />
+            <GigsGrid />
+          </main>
+        </>
+      )}
 
-      <GuideSection />
       <Footer />
 
       {/* Overlays */}

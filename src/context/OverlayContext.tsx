@@ -8,6 +8,8 @@ import {
   type ReactNode,
 } from 'react';
 
+export type ActiveView = 'home' | 'guide';
+
 export type ActiveModal =
   | { type: 'detail'; gigId: string }
   | { type: 'about' }
@@ -15,9 +17,12 @@ export type ActiveModal =
   | null;
 
 interface OverlayContextValue {
+  activeView: ActiveView;
   activeModal: ActiveModal;
   isSavedDrawerOpen: boolean;
   isNavDrawerOpen: boolean;
+  openHome: () => void;
+  openGuide: () => void;
   openGigDetail: (gigId: string) => void;
   openAbout: () => void;
   openContact: () => void;
@@ -31,9 +36,24 @@ interface OverlayContextValue {
 const OverlayContext = createContext<OverlayContextValue | null>(null);
 
 export function OverlayProvider({ children }: { children: ReactNode }) {
+  const [activeView, setActiveView] = useState<ActiveView>('home');
   const [activeModal, setActiveModal] = useState<ActiveModal>(null);
   const [isSavedDrawerOpen, setIsSavedDrawerOpen] = useState(false);
   const [isNavDrawerOpen, setIsNavDrawerOpen] = useState(false);
+
+  const openHome = useCallback(() => {
+    setIsNavDrawerOpen(false);
+    setActiveModal(null);
+    setActiveView('home');
+  }, []);
+
+  const openGuide = useCallback(() => {
+    setIsNavDrawerOpen(false);
+    setIsSavedDrawerOpen(false);
+    setActiveModal(null);
+    setActiveView('guide');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
 
   const openGigDetail = useCallback((gigId: string) => {
     setActiveModal({ type: 'detail', gigId });
@@ -94,9 +114,12 @@ export function OverlayProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<OverlayContextValue>(
     () => ({
+      activeView,
       activeModal,
       isSavedDrawerOpen,
       isNavDrawerOpen,
+      openHome,
+      openGuide,
       openGigDetail,
       openAbout,
       openContact,
@@ -107,9 +130,12 @@ export function OverlayProvider({ children }: { children: ReactNode }) {
       closeNavDrawer,
     }),
     [
+      activeView,
       activeModal,
       isSavedDrawerOpen,
       isNavDrawerOpen,
+      openHome,
+      openGuide,
       openGigDetail,
       openAbout,
       openContact,

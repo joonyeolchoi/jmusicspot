@@ -106,8 +106,10 @@ export const I18N_DICT: Record<LanguageCode, TranslationDictionary> = {
       '保存された公演はまだありません。\n気になるライブをブックマークしておきましょう。',
     drawerDelete: '削除',
     navHome: 'HOME (ホーム)',
+    navGuide: 'MANNER GUIDE (マナーガイド)',
     navAbout: 'ABOUT (サイトについて)',
     navContact: 'CONTACT (お問い合わせ)',
+    backToHome: '← 公演検索に戻る',
     footerText: 'JMusicSpot | 日本全国ライブハウス＆音楽スポット総合検索',
     footerSub:
       '各公演の最新情報やチケット購入につきましては各会場公式サイトをご確認ください。',
@@ -223,8 +225,10 @@ export const I18N_DICT: Record<LanguageCode, TranslationDictionary> = {
       '저장된 공연이 아직 없습니다.\n관심 있는 라이브를 북마크해 보세요.',
     drawerDelete: '삭제',
     navHome: 'HOME (홈)',
+    navGuide: 'MANNER GUIDE (매너 가이드)',
     navAbout: 'ABOUT (사이트 소개)',
     navContact: 'CONTACT (문의하기)',
+    backToHome: '← 공연 검색으로 돌아가기',
     footerText: 'JMusicSpot | 일본 전국 라이브하우스 & 음악 스팟 종합 검색',
     footerSub:
       '각 공연의 최신 정보 및 티켓 예매는 각 공연장 공식 웹사이트를 확인해 주세요.',
@@ -340,8 +344,10 @@ export const I18N_DICT: Record<LanguageCode, TranslationDictionary> = {
       "No saved gigs yet.\nBookmark shows you don't want to miss!",
     drawerDelete: 'Remove',
     navHome: 'HOME',
+    navGuide: 'MANNER GUIDE',
     navAbout: 'ABOUT',
     navContact: 'CONTACT',
+    backToHome: '← Back to Search',
     footerText: 'JMusicSpot | Live House & Music Spot Radar Across Japan',
     footerSub:
       'Please check official venue websites for the most up-to-date ticket and event details.',
@@ -457,8 +463,10 @@ export const I18N_DICT: Record<LanguageCode, TranslationDictionary> = {
       'Aún no has guardado ningún concierto.\n¡Añade a favoritos los que quieras ver!',
     drawerDelete: 'Eliminar',
     navHome: 'INICIO',
+    navGuide: 'GUÍA DE ETIQUETA',
     navAbout: 'ACERCA DE',
     navContact: 'CONTACTO',
+    backToHome: '← Volver a la búsqueda',
     footerText: 'JMusicSpot | Buscador General de Live Houses en Japón',
     footerSub:
       'Consulta las páginas web oficiales de cada sala para obtener información actualizada sobre entradas y horarios.',
@@ -572,8 +580,10 @@ export const I18N_DICT: Record<LanguageCode, TranslationDictionary> = {
     drawerEmpty: '暂无收藏的演出。\n点击星号收藏感兴趣的现场吧。',
     drawerDelete: '删除',
     navHome: '首页 (HOME)',
+    navGuide: '观演礼仪指南 (GUIDE)',
     navAbout: '关于平台 (ABOUT)',
     navContact: '联系我们 (CONTACT)',
+    backToHome: '← 返回演出搜索',
     footerText: 'JMusicSpot | 日本全国Live House与音乐空间综合检索平台',
     footerSub: '各场次最新资讯及购票详情请以各场地官方公告为准。',
     guides: [
@@ -686,8 +696,10 @@ export const I18N_DICT: Record<LanguageCode, TranslationDictionary> = {
     drawerEmpty: '暫無收藏的演出。\n點擊星號收藏感興趣的現場吧。',
     drawerDelete: '刪除',
     navHome: '首頁 (HOME)',
+    navGuide: '觀演禮儀指南 (GUIDE)',
     navAbout: '關於平台 (ABOUT)',
     navContact: '聯絡我們 (CONTACT)',
+    backToHome: '← 返回演出搜尋',
     footerText: 'JMusicSpot | 日本全國Live House與音樂空間綜合檢索平台',
     footerSub: '各場次最新資訊及購票詳情請以各場地官方公告為準。',
     guides: [
@@ -802,8 +814,10 @@ export const I18N_DICT: Record<LanguageCode, TranslationDictionary> = {
       'Nenhum show salvo ainda.\nMarque os shows que você quer assistir!',
     drawerDelete: 'Remover',
     navHome: 'INÍCIO',
+    navGuide: 'GUIA DE ETIQUETA',
     navAbout: 'SOBRE',
     navContact: 'CONTATO',
+    backToHome: '← Voltar à busca',
     footerText: 'JMusicSpot | Radar de Live Houses e Espaços Musicais no Japão',
     footerSub:
       'Consulte os sites oficiais de cada local para obter informações atualizadas sobre ingressos e horários.',
@@ -919,8 +933,10 @@ export const I18N_DICT: Record<LanguageCode, TranslationDictionary> = {
       'Вы пока ничего не сохранили.\nОтмечайте интересные концерты звездочкой!',
     drawerDelete: 'Удалить',
     navHome: 'ГЛАВНАЯ',
+    navGuide: 'ПРАВИЛА И ЭТИКЕТ',
     navAbout: 'О ПРОЕКТЕ',
     navContact: 'КОНТАКТЫ',
+    backToHome: '← Назад к поиску',
     footerText: 'JMusicSpot | Поиск концертов и лайв-хаусов по всей Японии',
     footerSub:
       'Актуальную информацию о билетах и времени начала уточняйте на сайтах площадок.',
@@ -1036,8 +1052,10 @@ export const I18N_DICT: Record<LanguageCode, TranslationDictionary> = {
       'Aucun concert enregistré.\nMettez en favoris les concerts qui vous intéressent !',
     drawerDelete: 'Supprimer',
     navHome: 'ACCUEIL',
+    navGuide: 'GUIDE & ÉTIQUETTE',
     navAbout: 'À PROPOS',
     navContact: 'CONTACT',
+    backToHome: '← Retour à la recherche',
     footerText:
       'JMusicSpot | Guide Complet des Live Houses et Espaces Musicaux au Japon',
     footerSub:
@@ -1154,8 +1172,10 @@ export const I18N_DICT: Record<LanguageCode, TranslationDictionary> = {
       'Noch keine Konzerte gespeichert.\nSpeichern Sie Events, die Sie nicht verpassen wollen!',
     drawerDelete: 'Löschen',
     navHome: 'STARTSEITE',
+    navGuide: 'EINLASS-GUIDE',
     navAbout: 'ÜBER UNS',
     navContact: 'KONTAKT',
+    backToHome: '← Zurück zur Suche',
     footerText:
       'JMusicSpot | Das Gesamtportal für Live Houses & Musikbühnen in Japan',
     footerSub:
@@ -1272,8 +1292,10 @@ export const I18N_DICT: Record<LanguageCode, TranslationDictionary> = {
       'Nessun concerto salvato.\nAggiungi ai preferiti gli eventi che ti interessano!',
     drawerDelete: 'Rimuovi',
     navHome: 'HOME',
+    navGuide: 'GUIDA & ETICHETTA',
     navAbout: 'CHI SIAMO',
     navContact: 'CONTATTI',
+    backToHome: '← Torna alla ricerca',
     footerText: 'JMusicSpot | Portale Generale dei Live House e Concerti in Giappone',
     footerSub:
       'Verifica i siti web ufficiali dei locali per aggiornamenti su orari e biglietti.',

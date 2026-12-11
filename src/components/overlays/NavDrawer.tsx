@@ -6,12 +6,12 @@ import { useTheme } from '../../context/ThemeContext';
 export function NavDrawer() {
   const { t } = useI18n();
   const { resetFilters } = useGigsFilter();
-  const { isNavDrawerOpen, closeNavDrawer, openAbout, openContact } =
+  const { isNavDrawerOpen, closeNavDrawer, openHome, openGuide, openAbout, openContact } =
     useOverlay();
   const { theme, toggleTheme } = useTheme();
 
   const handleGoHome = () => {
-    closeNavDrawer();
+    openHome();
     resetFilters();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -49,6 +49,12 @@ export function NavDrawer() {
             <button type="button" className="nav-link" onClick={handleGoHome}>
               <span aria-hidden="true">🏠</span>
               <span>{t('navHome')}</span>
+            </button>
+          </li>
+          <li className="nav-item">
+            <button type="button" className="nav-link" onClick={openGuide}>
+              <span aria-hidden="true">📖</span>
+              <span>{t('navGuide')}</span>
             </button>
           </li>
           <li className="nav-item">

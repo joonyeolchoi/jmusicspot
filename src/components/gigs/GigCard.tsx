@@ -38,28 +38,43 @@ export const GigCard = memo(function GigCard({
   return (
     <article className="wa-card compact-card">
       <div className="card-inner">
-        {/* 1. Date & Status Badges */}
-        <div className="card-priority-date">
-          <div className="date-main-group">
-            <span className="date-calendar-icon" aria-hidden="true">
-              📅
+        {/* 1. Date, Status Badges & Top-Right Save Button */}
+        <div className="card-top-bar">
+          <div className="card-top-meta">
+            <div className="date-main-group">
+              <span className="date-calendar-icon" aria-hidden="true">
+                📅
+              </span>
+              <span className="date-string">{gig.date}</span>
+              <span className="date-day-pill">({gig.day})</span>
+              {gig.distanceKm != null ? (
+                <span className="card-distance-badge" title="Distance">
+                  📍 {formatDistanceKm(gig.distanceKm)} km
+                </span>
+              ) : null}
+            </div>
+            <div className="date-badge-group">
+              {gig.recommended ? (
+                <span className="card-recommend-badge">
+                  {t('cardRecommendBadge')}
+                </span>
+              ) : null}
+              {statusBadge}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            className={`btn-bookmark btn-bookmark-top ${isSaved ? 'saved' : ''}`}
+            title={t('myList')}
+            aria-pressed={isSaved}
+            onClick={() => onToggleSave(gig.id)}
+          >
+            <span className="bookmark-star" aria-hidden="true">
+              {isSaved ? '★' : '☆'}
             </span>
-            <span className="date-string">{gig.date}</span>
-            <span className="date-day-pill">({gig.day})</span>
-            {gig.distanceKm != null ? (
-              <span className="card-distance-badge" title="Distance">
-                📍 {formatDistanceKm(gig.distanceKm)} km
-              </span>
-            ) : null}
-          </div>
-          <div className="date-badge-group">
-            {gig.recommended ? (
-              <span className="card-recommend-badge">
-                {t('cardRecommendBadge')}
-              </span>
-            ) : null}
-            {statusBadge}
-          </div>
+            <span>{isSaved ? t('saved') : t('save')}</span>
+          </button>
         </div>
 
         {/* 2. Title */}
@@ -138,16 +153,10 @@ export const GigCard = memo(function GigCard({
             className="btn-detail"
             onClick={() => onOpenDetail(gig.id)}
           >
-            {t('cardDetailBtn')}
-          </button>
-          <button
-            type="button"
-            className={`btn-bookmark ${isSaved ? 'saved' : ''}`}
-            title={t('myList')}
-            onClick={() => onToggleSave(gig.id)}
-          >
-            <span className="bookmark-star">{isSaved ? '★' : '☆'}</span>
-            <span>{isSaved ? t('saved') : t('save')}</span>
+            <span>{t('cardDetailBtn')}</span>
+            <span className="btn-detail-arrow" aria-hidden="true">
+              →
+            </span>
           </button>
         </div>
       </div>
